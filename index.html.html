@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VolleyScout" />
+  <title>VolleyScout Live - Scouting Pallavolo</title>
+
+  <!-- Stili Offline integrati: assicurano grafica completa anche senza internet in palestra -->
+  <style id="offline-fallback-css">
+    *, *::before, *::after { box-sizing: border-box; }
+    .hidden{display:none!important}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}
+    .flex-col{flex-direction:column}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-wrap{flex-wrap:wrap}
+    .items-center{align-items:center}.items-end{align-items:flex-end}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.col-span-2{grid-column:span 2/span 2}
+    .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}
+    .space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:.375rem}.space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}.space-y-2\.5>:not([hidden])~:not([hidden]){margin-top:.625rem}.space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}.space-y-3\.5>:not([hidden])~:not([hidden]){margin-top:.875rem}.space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}.space-y-5>:not([hidden])~:not([hidden]){margin-top:1.25rem}
+    .p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}
+    .px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}
+    .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}
+    .pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:.5rem}.pr-2{padding-right:.5rem}
+    .mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}
+    .mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.-mt-1{margin-top:-.25rem}
+    .w-full{width:100%}.w-1\.5{width:.375rem}.w-2{width:.5rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}
+    .h-1\.5{height:.375rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3\.5{height:.875rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-20{height:5rem}.h-auto{height:auto}.h-full{height:100%}.min-w-0{min-width:0}
+    .max-w-full{max-width:100%}.max-w-sm{max-width:24rem}.max-w-md{max-width:28rem}
+    .relative{position:relative}.absolute{position:absolute}.fixed{position:fixed}.sticky{position:sticky}.top-0{top:0}.left-0{left:0}.right-0{right:0}.-bottom-1{bottom:-.25rem}.-right-1{right:-.25rem}
+    .z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}
+    .overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.tracking-wider{letter-spacing:.05em}
+    .text-\[9px\]{font-size:9px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem}.text-3xl{font-size:1.875rem}
+    .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}
+    .rounded{border-radius:.25rem}.rounded-sm{border-radius:.125rem}.rounded-md{border-radius:.375rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-b-2xl{border-bottom-left-radius:1rem;border-bottom-right-radius:1rem}.rounded-t-md{border-top-left-radius:.375rem;border-top-right-radius:.375rem}.rounded-full{border-radius:9999px}
+    .border{border-width:1px;border-style:solid}.border-2{border-width:2px;border-style:solid}.border-t{border-top-width:1px;border-top-style:solid}.border-t-2{border-top-width:2px;border-top-style:solid}.border-b{border-bottom-width:1px;border-bottom-style:solid}.border-b-2{border-bottom-width:2px;border-bottom-style:solid}.border-l{border-left-width:1px;border-left-style:solid}.border-r{border-right-width:1px;border-right-style:solid}.border-dashed{border-style:dashed}
+    .bg-slate-950{background-color:#020617}.bg-slate-900{background-color:#0f172a}.bg-slate-800{background-color:#1e293b}.bg-slate-700{background-color:#334155}.bg-slate-600\/80{background-color:rgba(71,85,105,.8)}.bg-slate-200{background-color:#e2e8f0}
+    .bg-slate-950\/70{background-color:rgba(2,6,23,.7)}.bg-slate-950\/65{background-color:rgba(2,6,23,.65)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-800\/80{background-color:rgba(30,41,59,.8)}.bg-slate-800\/60{background-color:rgba(30,41,59,.6)}.bg-slate-800\/40{background-color:rgba(30,41,59,.4)}
+    .bg-emerald-600{background-color:#059669}.bg-emerald-500{background-color:#10b981}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}
+    .bg-rose-600{background-color:#e11d48}.bg-rose-500{background-color:#f43f5e}.bg-rose-600\/20{background-color:rgba(225,29,72,.2)}.bg-rose-500\/20{background-color:rgba(244,63,94,.2)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-rose-500\/5{background-color:rgba(244,63,94,.06)}
+    .bg-sky-600{background-color:#0284c7}.bg-sky-500\/20{background-color:rgba(14,165,233,.2)}.bg-indigo-600{background-color:#4f46e5}.bg-indigo-500\/20{background-color:rgba(99,102,241,.2)}.bg-amber-600{background-color:#d97706}.bg-amber-400{background-color:#fbbf24}.bg-amber-400\/25{background-color:rgba(251,191,36,.25)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-purple-500\/20{background-color:rgba(168,85,247,.2)}.bg-white\/15{background-color:rgba(255,255,255,.15)}
+    .text-white{color:#fff}.text-slate-950{color:#020617}.text-slate-200{color:#e2e8f0}.text-slate-300{color:#cbd5e1}.text-slate-400{color:#94a3b8}.text-slate-500{color:#64748b}.text-white\/70{color:rgba(255,255,255,.7)}
+    .text-emerald-200{color:#a7f3d0}.text-emerald-300{color:#6ee7b7}.text-emerald-400{color:#34d399}
+    .text-rose-200{color:#fecdd3}.text-rose-300{color:#fda4af}.text-rose-400{color:#fb7185}.text-rose-400\/35{color:rgba(251,113,133,.35)}
+    .text-sky-300{color:#7dd3fc}.text-sky-400{color:#38bdf8}.text-indigo-200{color:#c7d2fe}.text-indigo-300{color:#a5b4fc}.text-amber-200{color:#fde68a}.text-amber-300{color:#fcd34d}.text-amber-400{color:#fbbf24}.text-purple-300{color:#d8b4fe}
+    .border-slate-950{border-color:#020617}.border-slate-800{border-color:#1e293b}.border-slate-700{border-color:#334155}.border-slate-700\/80{border-color:rgba(51,65,85,.8)}.border-slate-700\/70{border-color:rgba(51,65,85,.7)}.border-slate-600{border-color:#475569}.border-slate-500{border-color:#64748b}
+    .border-emerald-400{border-color:#34d399}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-rose-400{border-color:#fb7185}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-sky-400{border-color:#38bdf8}.border-sky-500\/60{border-color:rgba(14,165,233,.6)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-amber-300{border-color:#fcd34d}.border-amber-300\/60{border-color:rgba(252,211,77,.6)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-indigo-400{border-color:#818cf8}.border-indigo-400\/50{border-color:rgba(129,140,248,.5)}.border-indigo-500\/40{border-color:rgba(99,102,241,.4)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-white\/25{border-color:rgba(255,255,255,.25)}.border-white\/85{border-color:rgba(255,255,255,.85)}
+    .shadow{box-shadow:0 1px 3px rgba(0,0,0,.35)}.shadow-md{box-shadow:0 4px 6px rgba(0,0,0,.35)}.shadow-lg{box-shadow:0 10px 15px rgba(0,0,0,.4)}.shadow-2xl{box-shadow:0 25px 50px rgba(0,0,0,.6)}
+    .object-cover{object-fit:cover}.select-none{user-select:none;-webkit-user-select:none}.pointer-events-none{pointer-events:none}.border-collapse{border-collapse:collapse}
+    button{background:transparent;border:none;color:inherit;cursor:pointer;font-family:inherit}
+    input,select{color-scheme:dark;font-family:inherit}
+  </style>
+
+  <!-- Tailwind CSS (quando online arricchisce ulteriormente i dettagli) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --extra-top-offset: 0px;
+      --app-height: 100%;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #020617;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    #app-shell {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-height, 100%);
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background-color: #020617;
+      overflow: hidden;
+    }
+
+    #top-safe-spacer {
+      flex-shrink: 0;
+      height: calc(var(--safe-top) + var(--extra-top-offset));
+      background-color: #020617;
+    }
+
+    #main-content {
+      flex: 1 1 0%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 14px;
+    }
+
+    #bottom-nav {
+      flex-shrink: 0;
+      background-color: #0f172a;
+      border-top: 1px solid #1e293b;
+      padding-bottom: max(var(--safe-bottom), 8px);
+      padding-top: 6px;
+      z-index: 30;
+    }
+
+    .safe-bottom {
+      padding-bottom: max(var(--safe-bottom), 16px);
+    }
+
+    .court-surface {
+      background: linear-gradient(180deg, #ea8c38 0%, #d97724 47%, #c2641a 47%, #b85c15 100%);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.25), 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .serving-glow {
+      box-shadow: 0 0 0 2px #34d399, 0 0 16px rgba(16, 185, 129, 0.55);
+    }
+
+    .touch-btn {
+      transition: transform 0.08s ease, opacity 0.12s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .touch-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(28px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-animate {
+      animation: sheetSlideUp 0.18s ease-out forwards;
+      max-height: 86%;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .animate-pulse {
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+
+    #overlay-root {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-height, 100%);
+      z-index: 60;
+      background-color: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      padding: 0 6px;
+    }
+    #overlay-root.open-sheet {
+      display: flex;
+      align-items: flex-end;
+    }
+    #overlay-root.open-modal {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+    }
+
+    #toast-container {
+      position: fixed;
+      top: calc(var(--safe-top) + var(--extra-top-offset) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      pointer-events: none;
+      width: 90%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Scrollbar discreta per tabelle report */
+    .report-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
+    .report-scroll::-webkit-scrollbar-track { background: #0f172a; }
+    .report-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Spazio sicuro superiore (Dynamic Island / barra stato iPhone) -->
+    <div id="top-safe-spacer"></div>
+
+    <!-- Contenuto principale -->
+    <main id="main-content"></main>
+
+    <!-- Barra di navigazione inferiore ancorata -->
+    <nav id="bottom-nav">
+      <div class="grid grid-cols-4 px-2">
+        <button id="nav-live" onclick="switchTab('live')" class="touch-btn flex flex-col items-center justify-center py-1 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"></path>
+          </svg>
+          <span class="text-[11px] font-bold mt-0.5">Live</span>
+        </button>
+
+        <button id="nav-match" onclick="switchTab('match')" class="touch-btn flex flex-col items-center justify-center py-1 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+            <path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"></path>
+          </svg>
+          <span class="text-[11px] font-bold mt-0.5">Partita</span>
+        </button>
+
+        <button id="nav-roster" onclick="switchTab('roster')" class="touch-btn flex flex-col items-center justify-center py-1 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="text-[11px] font-bold mt-0.5">Rosa</span>
+        </button>
+
+        <button id="nav-report" onclick="switchTab('report')" class="touch-btn flex flex-col items-center justify-center py-1 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 20V10M12 20V4M6 20v-6"></path>
+          </svg>
+          <span class="text-[11px] font-bold mt-0.5">Report</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Overlay modali e Bottom Sheet -->
+  <div id="overlay-root" onclick="onOverlayBackdropClick(event)"></div>
+
+  <!-- Contenitore Toast -->
+  <div id="toast-container"></div>
+
+  <script>
+    /*************************************************************************
+     * CONFIGURAZIONE, COSTANTI E MODELLO DATI
+     *************************************************************************/
+    const STORAGE_KEY = 'volleyscout_live_v1';
+
+    // Schema base in P1 (Zona Palleggiatore): Z1=P, Z2=S, Z3=C, Z4=O, Z5=S, Z6=C
+    const BASE_ROTATION_ROLES = ['P', 'S', 'C', 'O', 'S', 'C'];
+    // Progressione reale rotazioni con metodo Zona Palleggiatore
+    const ROTATION_ORDER = [1, 6, 5, 4, 3, 2];
+
+    const ROLES = {
+      P: { label: 'Palleggiatore', short: 'P', compact: 'Pallegg.', color: 'bg-sky-500/20 text-sky-300 border-sky-500/40' },
+      S: { label: 'Banda / Schiacciatore', short: 'S', compact: 'Banda', color: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
+      C: { label: 'Centrale', short: 'C', compact: 'Centrale', color: 'bg-purple-500/20 text-purple-300 border-purple-500/40' },
+      O: { label: 'Opposto', short: 'O', compact: 'Opposto', color: 'bg-rose-500/20 text-rose-300 border-rose-500/40' },
+      L: { label: 'Libero', short: 'L', compact: 'Libero', color: 'bg-amber-500/20 text-amber-300 border-amber-500/40' }
+    };
+
+    const OUTCOME_LABELS = {
+      attack_pt: 'Attacco Punto',
+      tip_pt: 'Palletta / Piazzata',
+      block_pt: 'Muro Punto',
+      opp_err: 'Errore Avversari',
+      opp_srv_err: 'Errore Battuta Loro',
+      ace: 'Ace (Battuta Punto)',
+      attack_err: 'Errore Attacco',
+      defense_err: 'Errore Difesa',
+      block_err: 'Errore Muro',
+      fault_err: 'Errore Palleggio / Fallo',
+      opp_merit: 'Merito Avversari',
+      srv_err: 'Battuta Sbagliata',
+      rec_err: 'Errore Ricezione (=)'
+    };
+
+    const REC_LABELS = {
+      '=': { label: 'Errore (=)', color: 'text-rose-400' },
+      '-': { label: 'Pessima (-)', color: 'text-amber-300' },
+      '+': { label: 'Buona (+)', color: 'text-sky-300' },
+      '#': { label: 'Perfetta (#)', color: 'text-emerald-400' }
+    };
+
+    const DEFAULT_ROSTER = [
+      { id: 'p1', number: 1, name: 'Marco Rossi', role: 'P', avatar: null },
+      { id: 'p2', number: 4, name: 'Luca Bianchi', role: 'S', avatar: null },
+      { id: 'p3', number: 7, name: 'Matteo Conti', role: 'S', avatar: null },
+      { id: 'p4', number: 9, name: 'Andrea Ferrari', role: 'C', avatar: null },
+      { id: 'p5', number: 12, name: 'Davide Russo', role: 'C', avatar: null },
+      { id: 'p6', number: 15, name: 'Simone Esposito', role: 'O', avatar: null },
+      { id: 'p7', number: 18, name: 'Federico Gallo', role: 'L', avatar: null },
+      { id: 'p8', number: 2, name: 'Lorenzo Moretti', role: 'P', avatar: null },
+      { id: 'p9', number: 11, name: 'Gabriele Romano', role: 'S', avatar: null },
+      { id: 'p10', number: 14, name: 'Riccardo Greco', role: 'C', avatar: null },
+      { id: 'p11', number: 20, name: 'Alessio Bruno', role: 'O', avatar: null }
+    ];
+
+    function getExpectedRoleForZone(zone, rotation = 1) {
+      const offset = ((zone - rotation) % 6 + 6) % 6;
+      return BASE_ROTATION_ROLES[offset];
+    }
+
+    function createDefaultMatch(roster) {
+      const today = new Date().toISOString().slice(0, 10);
+      const convocati = roster.map(p => p.id);
+      const nonLib = roster.filter(p => p.role !== 'L');
+      const pick = (role, used) =>
+        nonLib.find(p => p.role === role && !used.includes(p.id)) ||
+        nonLib.find(p => !used.includes(p.id));
+
+      const used = [];
+      const court = { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null };
+      [1, 2, 3, 4, 5, 6].forEach(z => {
+        const expRole = getExpectedRoleForZone(z, 1);
+        const found = pick(expRole, used);
+        if (found) {
+          court[z] = found.id;
+          used.push(found.id);
+        }
+      });
+
+      const lib = roster.find(p => p.role === 'L');
+      return {
+        opponent: 'Volley Milano',
+        date: today,
+        bestOf: 5,
+        convocati,
+        court,
+        liberoId: lib ? lib.id : null,
+        liberoSwap: { active: false, replacedPlayerId: null, zone: null },
+        rotation: 1,
+        serving: 'opp',
+        currentSet: 1,
+        ourScore: 0,
+        oppScore: 0,
+        subsCount: 0,
+        sets: [],
+        events: [],
+        undoStack: []
+      };
+    }
+
+    let state = {
+      activeTab: 'live',
+      roster: [],
+      match: null,
+      archive: [],
+      viewingArchiveId: null,
+      extraTopOffset: 0,
+      reportFilterSet: 'all',
+      reportFilterRot: 'all',
+      reportSubTab: 'players',
+      draftRally: null
+    };
+
+    /*************************************************************************
+     * PERSISTENZA LOCALE, SAFE AREA IPHONE & SUPPORTO OFFLINE
+     *************************************************************************/
+    function loadState() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.roster = Array.isArray(parsed.roster) && parsed.roster.length
+            ? parsed.roster
+            : JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+          state.match = parsed.match || createDefaultMatch(state.roster);
+          if (!state.match.undoStack) state.match.undoStack = [];
+          if (!state.match.sets) state.match.sets = [];
+          if (!state.match.events) state.match.events = [];
+          if (!state.match.liberoSwap) state.match.liberoSwap = { active: false, replacedPlayerId: null, zone: null };
+          state.archive = Array.isArray(parsed.archive) ? parsed.archive : [];
+          state.extraTopOffset = typeof parsed.extraTopOffset === 'number' ? parsed.extraTopOffset : 0;
+        } else {
+          state.roster = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+          state.match = createDefaultMatch(state.roster);
+          state.archive = [];
+          saveState();
+        }
+      } catch (e) {
+        console.warn('Caricamento stato fallback:', e);
+        state.roster = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+        state.match = createDefaultMatch(state.roster);
+        state.archive = [];
+      }
+    }
+
+    function saveState() {
+      try {
+        if (!window.localStorage) return;
+        // Limita undoStack a 25 snapshot per risparmiare memoria
+        const matchCopy = {
+          ...state.match,
+          undoStack: (state.match.undoStack || []).slice(-25)
+        };
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          roster: state.roster,
+          match: matchCopy,
+          archive: state.archive,
+          extraTopOffset: state.extraTopOffset
+        }));
+      } catch (e) {
+        console.warn('Errore salvataggio localStorage:', e);
+      }
+    }
+
+    function initSafeArea() {
+      try {
+        document.documentElement.style.setProperty('--extra-top-offset', `${state.extraTopOffset || 0}px`);
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const isStandalone = window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+        if (isIOS && isStandalone) {
+          // Risolve lo spazio nero in basso su iPhone in modalità PWA a schermo intero
+          const isLandscape = window.innerWidth > window.innerHeight;
+          const physHeight = isLandscape
+            ? Math.min(window.screen.width, window.screen.height)
+            : Math.max(window.screen.width, window.screen.height);
+          const finalH = Math.max(window.innerHeight, physHeight);
+          document.documentElement.style.setProperty('--app-height', `${finalH}px`);
+
+          // Se env(safe-area-inset-top) risultasse 0 su iOS standalone, garantisce spazio per Dynamic Island
+          const probe = document.createElement('div');
+          probe.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden;';
+          document.body.appendChild(probe);
+          const detectedTop = probe.getBoundingClientRect().height;
+          document.body.removeChild(probe);
+          if (detectedTop < 10 && !isLandscape) {
+            document.documentElement.style.setProperty('--safe-top', '48px');
+          }
+        } else {
+          document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+        }
+      } catch (e) {
+        console.warn('initSafeArea fallback:', e);
+      }
+    }
+
+    function initOfflineAndPWA() {
+      try {
+        // Icona Home Screen generata localmente (senza immagini esterne)
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 180;
+        iconCanvas.height = 180;
+        const ctx = iconCanvas.getContext('2d');
+        if (ctx) {
+          const grad = ctx.createLinearGradient(0, 0, 180, 180);
+          grad.addColorStop(0, '#0f172a');
+          grad.addColorStop(1, '#1e293b');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 180, 180);
+
+          ctx.beginPath();
+          ctx.arc(90, 78, 46, 0, Math.PI * 2);
+          ctx.fillStyle = '#10b981';
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(90, 78, 32, 0.2, Math.PI * 1.15);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(90, 78, 20, Math.PI * 0.9, Math.PI * 2.1);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 22px -apple-system, Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('VOLLEY', 90, 155);
+
+          let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+          if (!appleIcon) {
+            appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            document.head.appendChild(appleIcon);
+          }
+          appleIcon.href = iconCanvas.toDataURL('image/png');
+        }
+      } catch (e) {}
+
+      try {
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function setExtraTopOffset(px) {
+      state.extraTopOffset = px;
+      document.documentElement.style.setProperty('--extra-top-offset', `${px}px`);
+      saveState();
+      render();
+      showToast(px === 0 ? 'Margine alto: Auto' : `Margine alto: +${px}px`, 'info');
+    }
+
+    /*************************************************************************
+     * UTILITY & HELPER GRAFICI
+     *************************************************************************/
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getPlayer(id, customRoster = null) {
+      if (!id) return null;
+      const list = customRoster || state.roster;
+      return list.find(p => p.id === id) || state.roster.find(p => p.id === id) || null;
+    }
+
+    function getShortName(player) {
+      if (!player || !player.name) return '?';
+      const parts = player.name.trim().split(/\s+/);
+      return parts.length > 1 ? parts[parts.length - 1] : parts[0];
+    }
+
+    function getActiveReportMatch() {
+      if (state.viewingArchiveId) {
+        const found = state.archive.find(a => a.id === state.viewingArchiveId);
+        if (found) return found;
+        state.viewingArchiveId = null;
+      }
+      return state.match;
+    }
+
+    function getActiveReportRoster() {
+      const m = getActiveReportMatch();
+      if (state.viewingArchiveId && Array.isArray(m.rosterSnapshot) && m.rosterSnapshot.length) {
+        return m.rosterSnapshot;
+      }
+      return state.roster;
+    }
+
+    function renderJerseySVG(number, isLibero, sizeClass = 'w-12 h-12') {
+      const fill = isLibero ? '#f59e0b' : '#2563eb';
+      const numColor = isLibero ? '#0f172a' : '#ffffff';
+      return `
+        <svg viewBox="0 0 64 64" class="${sizeClass} shrink-0" aria-hidden="true">
+          <path d="M18 8 L26 8 Q32 14 38 8 L46 8 L58 18 L51 28 L46 24 L46 56 L18 56 L18 24 L13 28 L6 18 Z"
+                fill="${fill}" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+          <text x="32" y="42" text-anchor="middle" fill="${numColor}" font-size="21" font-weight="900" font-family="Inter, sans-serif">${escapeHtml(number)}</text>
+        </svg>
+      `;
+    }
+
+    function renderPlayerAvatar(player, size = 'md') {
+      if (!player) return '';
+      const isLib = player.role === 'L';
+      const dims = size === 'sm' ? 'w-10 h-10' : size === 'lg' ? 'w-16 h-16' : 'w-12 h-12';
+      const badgeSize = size === 'sm' ? 'text-[9px] px-1' : 'text-[10px] px-1.5';
+
+      if (player.avatar) {
+        return `
+          <div class="relative ${dims} shrink-0">
+            <img src="${player.avatar}" alt="${escapeHtml(player.name)}"
+                 class="${dims} rounded-2xl object-cover border-2 ${isLib ? 'border-amber-400' : 'border-white/85'} shadow" />
+            <span class="absolute -bottom-1 -right-1 ${badgeSize} py-0.5 rounded-md font-black leading-none shadow ${isLib ? 'bg-amber-400 text-slate-950' : 'bg-blue-600 text-white'} border border-slate-950">
+              ${escapeHtml(player.number)}
+            </span>
+          </div>
+        `;
+      }
+      return renderJerseySVG(player.number, isLib, dims);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        error: 'bg-rose-600 text-white border-rose-400',
+        info: 'bg-slate-800 text-slate-200 border-slate-600'
+      };
+      const el = document.createElement('div');
+      el.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold border shadow-2xl ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    function openOverlay(html, centerModal = false) {
+      const root = document.getElementById('overlay-root');
+      if (!root) return;
+      root.innerHTML = html;
+      root.className = centerModal ? 'open-modal' : 'open-sheet';
+    }
+
+    function closeOverlay() {
+      const root = document.getElementById('overlay-root');
+      if (!root) return;
+      root.className = '';
+      root.innerHTML = '';
+    }
+
+    function onOverlayBackdropClick(e) {
+      if (e.target && e.target.id === 'overlay-root') {
+        closeOverlay();
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      closeOverlay();
+      render();
+      const mc = document.getElementById('main-content');
+      if (mc) mc.scrollTop = 0;
+    }
+
+    function updateNavStyles() {
+      ['live', 'match', 'roster', 'report'].forEach(t => {
+        const btn = document.getElementById(`nav-${t}`);
+        if (!btn) return;
+        if (state.activeTab === t) {
+          btn.className = 'touch-btn flex flex-col items-center justify-center py-1 rounded-xl text-emerald-400';
+        } else {
+          btn.className = 'touch-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400';
+        }
+      });
+    }
+
+    function render() {
+      updateNavStyles();
+      const container = document.getElementById('main-content');
+      if (!container) return;
+      if (state.activeTab === 'live') renderLive(container);
+      else if (state.activeTab === 'match') renderMatchSetup(container);
+      else if (state.activeTab === 'roster') renderRoster(container);
+      else if (state.activeTab === 'report') renderReport(container);
+    }
+
+    /*************************************************************************
+     * 1. SEZIONE LIVE MATCH
+     *************************************************************************/
+    function renderLive(container) {
+      const m = state.match;
+      const ourSets = m.sets.filter(s => s.winner === 'us').length;
+      const oppSets = m.sets.filter(s => s.winner === 'opp').length;
+      const courtZones = [4, 3, 2, 5, 6, 1];
+      const serverPlayer = getPlayer(m.court[1]);
+      const liberoPlayer = getPlayer(m.liberoId);
+      const setEvents = m.events.filter(ev => ev.set === m.currentSet);
+      const lastEv = setEvents[setEvents.length - 1];
+
+      container.innerHTML = `
+        <div class="flex flex-col">
+          <!-- BARRA SUPERIORE & SCOREBOARD -->
+          <div class="px-3 pt-2 pb-1.5 space-y-2">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <button onclick="openSetMenuModal()" class="touch-btn px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-black text-white">
+                  SET ${m.currentSet}
+                </button>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/40 text-[11px] font-black text-indigo-300">
+                  P${m.rotation}
+                </span>
+                <div class="flex items-center bg-slate-800 border border-slate-700 rounded-lg overflow-hidden">
+                  <button onclick="manualRotate(-1)" title="Ruota indietro" class="touch-btn px-2 py-1 text-xs font-black text-slate-300 border-r border-slate-700">↺</button>
+                  <button onclick="manualRotate(1)" title="Ruota avanti" class="touch-btn px-2 py-1 text-xs font-black text-slate-300">↻</button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="undoLastAction()" ${m.undoStack.length === 0 ? 'disabled' : ''} class="touch-btn px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold ${m.undoStack.length ? 'text-amber-300' : 'text-slate-600'}">
+                  ↩ Annulla
+                </button>
+                <button onclick="openSubModal(null)" class="touch-btn px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-white">
+                  Cambi <span class="text-emerald-400">${m.subsCount}/6</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SCOREBOARD CON CORREZIONE RAPIDA +/- -->
+            <div class="grid grid-cols-3 items-center bg-slate-900 rounded-2xl p-2 border border-slate-800">
+              <div class="flex flex-col items-center">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
+                  ${m.serving === 'us' ? '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>' : ''} NOI
+                </span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <button onclick="adjustScoreManual('us', -1)" title="-1 Noi" class="touch-btn w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-black text-xs flex items-center justify-center">−</button>
+                  <div class="flex items-baseline gap-1 justify-center" style="min-width:40px">
+                    <span class="text-3xl font-black text-white leading-none">${m.ourScore}</span>
+                    <span class="text-[11px] font-bold text-slate-400">(${ourSets})</span>
+                  </div>
+                  <button onclick="adjustScoreManual('us', 1)" title="+1 Noi" class="touch-btn w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-black text-xs flex items-center justify-center">+</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center justify-center">
+                <button onclick="toggleServingSide()" class="touch-btn px-2 py-1 rounded-full text-[10px] font-bold border ${m.serving === 'us' ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-rose-500/15 border-rose-500/40 text-rose-300'}">
+                  ${m.serving === 'us' ? '🏐 Battiamo Noi' : '🏐 Battono Loro'}
+                </button>
+                <span class="text-[10px] text-slate-500 mt-0.5 truncate" style="max-width:105px">vs ${escapeHtml(m.opponent)}</span>
+              </div>
+
+              <div class="flex flex-col items-center">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
+                  LORO ${m.serving === 'opp' ? '<span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>' : ''}
+                </span>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <button onclick="adjustScoreManual('opp', -1)" title="-1 Loro" class="touch-btn w-6 h-6 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-black text-xs flex items-center justify-center">−</button>
+                  <div class="flex items-baseline gap-1 justify-center" style="min-width:40px">
+                    <span class="text-[11px] font-bold text-slate-400">(${oppSets})</span>
+                    <span class="text-3xl font-black text-white leading-none">${m.oppScore}</span>
+                  </div>
+                  <button onclick="adjustScoreManual('opp', 1)" title="+1 Loro" class="touch-btn w-6 h-6 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs flex items-center justify-center">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ISTRUZIONE CONTESTUALE + LIBERO RAPIDO -->
+          <div class="px-3 pt-1.5 pb-1 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold truncate ${m.serving === 'opp' ? 'text-amber-300' : 'text-emerald-300'}">
+              ${m.serving === 'opp'
+                ? '👇 Tocca il giocatore che riceve'
+                : `🏐 Al servizio: #${serverPlayer ? serverPlayer.number : '?'} ${getShortName(serverPlayer)}`}
+            </span>
+            ${liberoPlayer ? `
+              <button onclick="toggleLiberoQuick()" class="touch-btn shrink-0 px-2.5 py-1 rounded-xl text-xs font-extrabold flex items-center gap-1 border shadow ${m.liberoSwap.active ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-800 text-amber-300 border-amber-500/40'}">
+                <span class="font-black">[L]</span> ${m.liberoSwap.active ? 'Esci Libero' : 'Entra Libero'}
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- IL CAMPO DA PALLAVOLO -->
+          <div class="px-3 py-1.5">
+            <!-- Rete con antenne -->
+            <div class="h-2.5 w-full bg-slate-200 rounded-t-md flex items-center justify-between px-1 mb-0.5 border-b-2 border-slate-950"
+                 style="background-image: repeating-linear-gradient(90deg, #e2e8f0 0, #e2e8f0 6px, #475569 6px, #475569 8px);">
+              <span class="w-1.5 h-3.5 bg-rose-500 rounded-sm -mt-1"></span>
+              <span class="w-1.5 h-3.5 bg-rose-500 rounded-sm -mt-1"></span>
+            </div>
+
+            <div class="court-surface rounded-b-2xl rounded-t-sm p-2.5 relative">
+              <!-- Linea dei 3 metri -->
+              <div class="absolute left-0 right-0 border-t-2 border-white/85 pointer-events-none" style="top:47%"></div>
+
+              <div class="grid grid-cols-3 gap-2 relative z-10">
+                ${courtZones.map(z => {
+                  const p = getPlayer(m.court[z]);
+                  const expRole = getExpectedRoleForZone(z, m.rotation);
+                  const isServer = (z === 1 && m.serving === 'us');
+                  if (!p) {
+                    return `
+                      <button onclick="onCourtPlayerTap(${z})" class="touch-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-950/65 border border-dashed border-amber-300/60">
+                        <div class="w-full flex justify-between items-center px-1 mb-0.5">
+                          <span class="text-[9px] font-black text-white/70">Z${z}</span>
+                          <span class="text-[9px] font-bold px-1 rounded bg-amber-400/25 text-amber-200">${expRole}</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-900/80 border border-dashed border-slate-500 flex items-center justify-center text-lg font-black text-amber-300">${expRole}</div>
+                        <span class="text-[10px] font-bold text-amber-200 mt-1">+ Inserisci</span>
+                      </button>
+                    `;
+                  }
+                  return `
+                    <button onclick="onCourtPlayerTap(${z})" class="touch-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-950/70 border ${isServer ? 'serving-glow border-emerald-400' : 'border-white/25'}">
+                      <div class="w-full flex justify-between items-center px-1 mb-0.5">
+                        <span class="text-[9px] font-black text-white/70">Z${z}</span>
+                        <span class="text-[9px] font-bold px-1 rounded bg-white/15 text-white">${p.role}</span>
+                      </div>
+                      ${renderPlayerAvatar(p, 'md')}
+                      <span class="text-[11px] font-bold text-white mt-1 truncate max-w-full px-1">${escapeHtml(getShortName(p))}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- AZIONI RAPIDE SOTTO AL CAMPO -->
+          <div class="px-3 pt-2 pb-1">
+            ${m.serving === 'opp' ? `
+              <button onclick="quickOppServeError()" class="touch-btn w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 border border-emerald-400">
+                ✓ Errore Battuta Loro (+1 Noi)
+              </button>
+            ` : `
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="onOurServeChoice('ace')" class="touch-btn py-3 rounded-2xl bg-emerald-600 border border-emerald-400 text-white font-extrabold text-xs shadow-md">
+                  ⚡ Ace (+1 Noi)
+                </button>
+                <button onclick="onOurServeChoice('effective')" class="touch-btn py-3 rounded-2xl bg-sky-600 border border-sky-400 text-white font-extrabold text-xs shadow-md">
+                  🎯 Battuta Efficace
+                </button>
+                <button onclick="onOurServeChoice('in')" class="touch-btn py-3 rounded-2xl bg-slate-800 border border-slate-600 text-white font-extrabold text-xs shadow-md">
+                  🏐 In Campo (Si gioca)
+                </button>
+                <button onclick="onOurServeChoice('error')" class="touch-btn py-3 rounded-2xl bg-rose-600 border border-rose-400 text-white font-extrabold text-xs shadow-md">
+                  ✕ Errore Battuta (+1 Loro)
+                </button>
+              </div>
+            `}
+          </div>
+
+          <!-- ULTIMO SCAMBIO -->
+          <div class="px-3 pt-2">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-400 flex items-center justify-between gap-2">
+              ${lastEv ? `
+                <span class="truncate">${formatEventSummary(lastEv)}</span>
+                <span class="font-extrabold shrink-0 ${lastEv.outcome.winner === 'us' ? 'text-emerald-400' : 'text-rose-400'}">${lastEv.scoreAfter.us}-${lastEv.scoreAfter.opp}</span>
+              ` : `<span>Nessuno scambio registrato nel Set ${m.currentSet}.</span>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function formatEventSummary(ev, customRoster = null) {
+      const pOut = getPlayer(ev.outcome.playerId, customRoster);
+      const pInit = getPlayer(ev.initial?.playerId, customRoster);
+      let initTxt = '';
+      if (ev.initial?.type === 'reception' && pInit) {
+        initTxt = `Ric ${ev.initial.quality} #${pInit.number} → `;
+      } else if (ev.initial?.type === 'serve' && pInit) {
+        const qMap = { ace: 'Ace', effective: 'Batt Eff', in: 'Batt In', error: 'Err Batt' };
+        initTxt = `${qMap[ev.initial.quality] || 'Batt'} #${pInit.number}`;
+        if (ev.outcome.type === 'ace' || ev.outcome.type === 'srv_err') {
+          return `${initTxt} ${getShortName(pInit)}`;
+        }
+        initTxt += ' → ';
+      }
+      const outLabel = OUTCOME_LABELS[ev.outcome.type] || ev.outcome.type;
+      const actor = pOut ? ` (#${pOut.number} ${getShortName(pOut)})` : '';
+      return `${initTxt}${outLabel}${actor}`;
+    }
+
+    function pushUndoSnapshot() {
+      const m = state.match;
+      const snap = {
+        court: { ...m.court },
+        liberoSwap: { ...m.liberoSwap },
+        rotation: m.rotation,
+        serving: m.serving,
+        currentSet: m.currentSet,
+        ourScore: m.ourScore,
+        oppScore: m.oppScore,
+        subsCount: m.subsCount,
+        sets: JSON.parse(JSON.stringify(m.sets)),
+        eventsLen: m.events.length
+      };
+      m.undoStack.push(snap);
+      if (m.undoStack.length > 25) m.undoStack.shift();
+    }
+
+    function undoLastAction() {
+      const m = state.match;
+      if (!m.undoStack.length) return;
+      const snap = m.undoStack.pop();
+      m.court = snap.court;
+      m.liberoSwap = snap.liberoSwap;
+      m.rotation = snap.rotation;
+      m.serving = snap.serving;
+      m.currentSet = snap.currentSet;
+      m.ourScore = snap.ourScore;
+      m.oppScore = snap.oppScore;
+      m.subsCount = snap.subsCount;
+      m.sets = snap.sets;
+      m.events = m.events.slice(0, snap.eventsLen);
+      saveState();
+      render();
+      showToast('Ultima azione annullata', 'info');
+    }
+
+    function toggleServingSide() {
+      pushUndoSnapshot();
+      state.match.serving = state.match.serving === 'us' ? 'opp' : 'us';
+      saveState();
+      render();
+    }
+
+    function adjustScoreManual(side, delta) {
+      const m = state.match;
+      const currentVal = side === 'us' ? m.ourScore : m.oppScore;
+      if (currentVal + delta < 0) return;
+      pushUndoSnapshot();
+      if (side === 'us') m.ourScore += delta;
+      else m.oppScore += delta;
+      saveState();
+      render();
+      showToast(`Punteggio corretto (${side === 'us' ? 'Noi' : 'Loro'} ${delta > 0 ? '+1' : '-1'})`, 'info');
+    }
+
+    function rotateCourt(dir = 1, silent = false) {
+      const m = state.match;
+      const c = m.court;
+      if (dir === 1) {
+        // Rotazione oraria in campo: Z2->Z1, Z1->Z6, Z6->Z5, Z5->Z4, Z4->Z3, Z3->Z2
+        m.court = { 1: c[2], 2: c[3], 3: c[4], 4: c[5], 5: c[6], 6: c[1] };
+        // Metodo Zona Palleggiatore: P1 -> P6 -> P5 -> P4 -> P3 -> P2 -> P1
+        m.rotation = m.rotation === 1 ? 6 : m.rotation - 1;
+      } else {
+        m.court = { 1: c[6], 2: c[1], 3: c[2], 4: c[3], 5: c[4], 6: c[5] };
+        // Rotazione indietro: P1 -> P2 -> P3 -> P4 -> P5 -> P6 -> P1
+        m.rotation = (m.rotation % 6) + 1;
+      }
+
+      if (m.liberoSwap.active && m.liberoId) {
+        const libZone = Object.keys(m.court).find(z => m.court[z] === m.liberoId);
+        if (libZone === '4' && m.liberoSwap.replacedPlayerId) {
+          m.court[4] = m.liberoSwap.replacedPlayerId;
+          m.liberoSwap = { active: false, replacedPlayerId: null, zone: null };
+          if (!silent) showToast('Libero uscito automaticamente (Z4)', 'info');
+        } else if (libZone) {
+          m.liberoSwap.zone = Number(libZone);
+        }
+      }
+    }
+
+    function manualRotate(dir) {
+      pushUndoSnapshot();
+      rotateCourt(dir, false);
+      saveState();
+      render();
+    }
+
+    function toggleLiberoQuick() {
+      const m = state.match;
+      if (!m.liberoId) return;
+      pushUndoSnapshot();
+
+      if (m.liberoSwap.active) {
+        const libZone = Object.keys(m.court).find(z => m.court[z] === m.liberoId);
+        if (libZone && m.liberoSwap.replacedPlayerId) {
+          m.court[libZone] = m.liberoSwap.replacedPlayerId;
+        }
+        m.liberoSwap = { active: false, replacedPlayerId: null, zone: null };
+        saveState();
+        render();
+        showToast('Libero uscito dal campo', 'info');
+        return;
+      }
+
+      // Cerca Centrale in seconda linea (Z6, Z5, Z1), altrimenti primo giocatore in seconda linea
+      const backZones = [6, 5, 1];
+      let targetZone = backZones.find(z => {
+        const p = getPlayer(m.court[z]);
+        return p && p.role === 'C';
+      });
+      if (!targetZone) {
+        targetZone = backZones.find(z => Boolean(m.court[z]));
+      }
+      if (!targetZone) {
+        showToast('Inserisci prima i giocatori in seconda linea', 'error');
+        return;
+      }
+
+      const replacedId = m.court[targetZone];
+      m.court[targetZone] = m.liberoId;
+      m.liberoSwap = { active: true, replacedPlayerId: replacedId, zone: targetZone };
+      saveState();
+      render();
+      showToast(`Libero entrato in Z${targetZone}`, 'success');
+    }
+
+    function onCourtPlayerTap(zone) {
+      const m = state.match;
+      const player = getPlayer(m.court[zone]);
+      if (!player) {
+        openLineupPicker(zone);
+        return;
+      }
+      if (m.serving === 'opp') {
+        openReceptionSheet(player);
+      } else {
+        openSubModal(zone);
+      }
+    }
+
+    function openReceptionSheet(player) {
+      const html = `
+        <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              ${renderPlayerAvatar(player, 'sm')}
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase">Ricezione</div>
+                <div class="text-base font-extrabold text-white">#${player.number} ${escapeHtml(player.name)}</div>
+              </div>
+            </div>
+            <button onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold">✕</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="selectReceptionQuality('${player.id}', '#')" class="touch-btn py-4 px-3 rounded-2xl bg-emerald-600 border border-emerald-400 text-white text-center shadow-lg">
+              <div class="text-xl font-black">#</div>
+              <div class="text-xs font-extrabold mt-0.5">Perfetta</div>
+            </button>
+            <button onclick="selectReceptionQuality('${player.id}', '+')" class="touch-btn py-4 px-3 rounded-2xl bg-sky-600 border border-sky-400 text-white text-center shadow-lg">
+              <div class="text-xl font-black">+</div>
+              <div class="text-xs font-extrabold mt-0.5">Buona</div>
+            </button>
+            <button onclick="selectReceptionQuality('${player.id}', '-')" class="touch-btn py-4 px-3 rounded-2xl bg-amber-600 border border-amber-400 text-white text-center shadow-lg">
+              <div class="text-xl font-black">-</div>
+              <div class="text-xs font-extrabold mt-0.5">Pessima</div>
+            </button>
+            <button onclick="selectReceptionQuality('${player.id}', '=')" class="touch-btn py-4 px-3 rounded-2xl bg-rose-600 border border-rose-400 text-white text-center shadow-lg">
+              <div class="text-xl font-black">=</div>
+              <div class="text-xs font-extrabold mt-0.5">Punto Loro (Ace)</div>
+            </button>
+          </div>
+        </div>
+      `;
+      openOverlay(html);
+    }
+
+    function selectReceptionQuality(playerId, quality) {
+      if (quality === '=') {
+        commitRally({
+          phase: 'reception',
+          initial: { type: 'reception', playerId, quality: '=' },
+          outcome: { winner: 'opp', type: 'rec_err', playerId }
+        });
+        return;
+      }
+      state.draftRally = {
+        phase: 'reception',
+        initial: { type: 'reception', playerId, quality }
+      };
+      openOutcomeSheet();
+    }
+
+    function quickOppServeError() {
+      commitRally({
+        phase: 'reception',
+        initial: { type: 'opp_serve_err', playerId: null, quality: null },
+        outcome: { winner: 'us', type: 'opp_srv_err', playerId: null }
+      });
+    }
+
+    function onOurServeChoice(quality) {
+      const m = state.match;
+      const serverId = m.court[1];
+      if (!serverId) {
+        showToast('Inserisci prima il battitore in Z1!', 'error');
+        openLineupPicker(1);
+        return;
+      }
+      if (quality === 'ace') {
+        commitRally({
+          phase: 'serve',
+          initial: { type: 'serve', playerId: serverId, quality: 'ace' },
+          outcome: { winner: 'us', type: 'ace', playerId: serverId }
+        });
+        return;
+      }
+      if (quality === 'error') {
+        commitRally({
+          phase: 'serve',
+          initial: { type: 'serve', playerId: serverId, quality: 'error' },
+          outcome: { winner: 'opp', type: 'srv_err', playerId: serverId }
+        });
+        return;
+      }
+      state.draftRally = {
+        phase: 'serve',
+        initial: { type: 'serve', playerId: serverId, quality }
+      };
+      openOutcomeSheet();
+    }
+
+    function openOutcomeSheet() {
+      const d = state.draftRally;
+      if (!d) return;
+      const initP = getPlayer(d.initial.playerId);
+      const badgeText = d.phase === 'reception'
+        ? `Ric. ${d.initial.quality} (#${initP?.number || '?'})`
+        : (d.initial.quality === 'effective' ? `Batt. Efficace (#${initP?.number || '?'})` : `Batt. In Campo (#${initP?.number || '?'})`);
+
+      const html = `
+        <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300">${badgeText}</span>
+            <span class="text-xs font-extrabold text-white">Esito Scambio</span>
+            <button onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold">✕</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- COLONNA VERDE: PUNTO NOSTRO -->
+            <div class="space-y-2">
+              <div class="text-center text-[11px] font-black uppercase text-emerald-400 pb-1 border-b border-emerald-500/30">🟢 Punto Nostro</div>
+              <button onclick="selectOutcome('us', 'attack_pt', true)" class="touch-btn w-full py-3 px-2 rounded-xl bg-emerald-600 border border-emerald-400 text-white font-extrabold text-xs shadow">💥 Attacco</button>
+              <button onclick="selectOutcome('us', 'tip_pt', true)" class="touch-btn w-full py-3 px-2 rounded-xl bg-emerald-600/85 border border-emerald-500/40 text-white font-extrabold text-xs">🎈 Palletta / Piazz.</button>
+              <button onclick="selectOutcome('us', 'block_pt', true)" class="touch-btn w-full py-3 px-2 rounded-xl bg-emerald-600/85 border border-emerald-500/40 text-white font-extrabold text-xs">🧱 Muro Punto</button>
+              <button onclick="selectOutcome('us', 'opp_err', false)" class="touch-btn w-full py-3 px-2 rounded-xl bg-slate-800 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs">✓ Errore Loro</button>
+            </div>
+
+            <!-- COLONNA ROSSA: PUNTO LORO -->
+            <div class="space-y-2">
+              <div class="text-center text-[11px] font-black uppercase text-rose-400 pb-1 border-b border-rose-500/30">🔴 Punto Loro</div>
+              <button onclick="selectOutcome('opp', 'attack_err', true)" class="touch-btn w-full py-2.5 px-2 rounded-xl bg-rose-600 border border-rose-400 text-white font-extrabold text-xs shadow">✕ Err. Attacco</button>
+              <button onclick="selectOutcome('opp', 'defense_err', true)" class="touch-btn w-full py-2.5 px-2 rounded-xl bg-rose-600/85 border border-rose-500/40 text-white font-extrabold text-xs">🛡️ Err. Difesa</button>
+              <button onclick="selectOutcome('opp', 'block_err', true)" class="touch-btn w-full py-2.5 px-2 rounded-xl bg-rose-600/85 border border-rose-500/40 text-white font-extrabold text-xs">🧱 Err. Muro</button>
+              <button onclick="selectOutcome('opp', 'fault_err', true)" class="touch-btn w-full py-2.5 px-2 rounded-xl bg-rose-600/85 border border-rose-500/40 text-white font-extrabold text-xs">⚠️ Fallo / Palleggio</button>
+              <button onclick="selectOutcome('opp', 'opp_merit', false)" class="touch-btn w-full py-2.5 px-2 rounded-xl bg-slate-800 border border-rose-500/40 text-rose-300 font-extrabold text-xs">👏 Merito Loro</button>
+            </div>
+          </div>
+        </div>
+      `;
+      openOverlay(html);
+    }
+
+    function selectOutcome(winner, type, needsPlayer) {
+      if (!state.draftRally) return;
+      state.draftRally.outcome = { winner, type, playerId: null };
+      if (!needsPlayer) {
+        commitRally(state.draftRally);
+        return;
+      }
+      openPlayerPickerSheet();
+    }
+
+    function openPlayerPickerSheet() {
+      const m = state.match;
+      const out = state.draftRally.outcome;
+      const zones = [4, 3, 2, 5, 6, 1];
+      const isUs = out.winner === 'us';
+
+      const html = `
+        <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom">
+          <div class="flex items-center justify-between mb-3">
+            <button onclick="openOutcomeSheet()" class="text-xs font-bold text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg">← Indietro</button>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isUs ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+              ${OUTCOME_LABELS[out.type]}
+            </span>
+            <button onclick="closeOverlay()" class="text-xs font-bold text-slate-400 px-2 py-1">✕</button>
+          </div>
+          <p class="text-center text-xs font-bold text-slate-300 mb-3">Chi ha fatto l'azione?</p>
+
+          <div class="grid grid-cols-3 gap-2">
+            ${zones.map(z => {
+              const p = getPlayer(m.court[z]);
+              if (!p) {
+                return `
+                  <div class="flex flex-col items-center justify-center p-2 rounded-2xl bg-slate-800/40 border border-dashed border-slate-700">
+                    <span class="text-[9px] font-bold text-slate-500 mb-1">Z${z}</span>
+                    <span class="text-xs font-bold text-slate-500">Vuoto</span>
+                  </div>
+                `;
+              }
+              return `
+                <button onclick="confirmFinalPlayer('${p.id}')" class="touch-btn flex flex-col items-center p-2 rounded-2xl bg-slate-800 border ${isUs ? 'border-emerald-500/30' : 'border-rose-500/30'}">
+                  <span class="text-[9px] font-bold text-slate-400 mb-0.5">Z${z}</span>
+                  ${renderPlayerAvatar(p, 'md')}
+                  <span class="text-[11px] font-bold text-white mt-1 truncate max-w-full">${escapeHtml(getShortName(p))}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      openOverlay(html);
+    }
+
+    function confirmFinalPlayer(playerId) {
+      if (!state.draftRally) return;
+      state.draftRally.outcome.playerId = playerId;
+      commitRally(state.draftRally);
+    }
+
+    function commitRally(rally) {
+      const m = state.match;
+      pushUndoSnapshot();
+
+      const wasOppServing = m.serving === 'opp';
+      const weWon = rally.outcome.winner === 'us';
+      const rotBefore = m.rotation;
+
+      if (weWon) m.ourScore += 1;
+      else m.oppScore += 1;
+
+      const eventRecord = {
+        id: 'ev_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        set: m.currentSet,
+        rotation: rotBefore,
+        phase: rally.phase,
+        initial: rally.initial,
+        outcome: rally.outcome,
+        scoreAfter: { us: m.ourScore, opp: m.oppScore }
+      };
+      m.events.push(eventRecord);
+
+      if (weWon && wasOppServing) {
+        m.serving = 'us';
+        rotateCourt(1, false);
+      } else if (!weWon && !wasOppServing) {
+        m.serving = 'opp';
+      }
+
+      state.draftRally = null;
+      closeOverlay();
+      saveState();
+      render();
+      checkSetEndCondition();
+    }
+
+    function checkSetEndCondition() {
+      const m = state.match;
+      const isTieBreak = m.currentSet === m.bestOf;
+      const target = isTieBreak ? 15 : 25;
+      const diff = Math.abs(m.ourScore - m.oppScore);
+      if ((m.ourScore >= target || m.oppScore >= target) && diff >= 2) {
+        const winner = m.ourScore > m.oppScore ? 'us' : 'opp';
+        openSetWonModal(winner);
+      }
+    }
+
+    function openSetWonModal(winner) {
+      const m = state.match;
+      const html = `
+        <div class="w-full max-w-sm bg-slate-900 rounded-3xl border border-slate-700 p-5 text-center shadow-2xl">
+          <div class="text-3xl mb-1">${winner === 'us' ? '🏆' : '🏐'}</div>
+          <h3 class="text-lg font-black text-white">Fine Set ${m.currentSet}!</h3>
+          <p class="text-sm font-extrabold mt-1 ${winner === 'us' ? 'text-emerald-400' : 'text-rose-400'}">
+            ${winner === 'us' ? 'Set vinto da NOI' : 'Set vinto dagli avversari'} (${m.ourScore} - ${m.oppScore})
+          </p>
+          <p class="text-xs text-slate-400 mt-2">Vuoi registrare il parziale e passare al Set ${m.currentSet + 1}?</p>
+          <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button onclick="closeOverlay()" class="py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Continua Set</button>
+            <button onclick="finishCurrentSet()" class="py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-lg">Avvia Set ${m.currentSet + 1}</button>
+          </div>
+        </div>
+      `;
+      openOverlay(html, true);
+    }
+
+    function openSetMenuModal() {
+      const m = state.match;
+      const html = `
+        <div class="w-full max-w-sm bg-slate-900 rounded-3xl border border-slate-700 p-5 text-center shadow-2xl">
+          <h3 class="text-lg font-black text-white">Gestione Set ${m.currentSet}</h3>
+          <p class="text-xs text-slate-400 mt-1">Punteggio attuale: <strong class="text-white">${m.ourScore} - ${m.oppScore}</strong></p>
+          <div class="space-y-2 mt-4">
+            <button onclick="finishCurrentSet()" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">Chiudi Set ${m.currentSet} e passa al Set ${m.currentSet + 1}</button>
+            <button onclick="closeOverlay(); switchTab('match')" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-extrabold text-xs">Modifica Formazione / Rotazione</button>
+            <button onclick="closeOverlay()" class="w-full py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Chiudi</button>
+          </div>
+        </div>
+      `;
+      openOverlay(html, true);
+    }
+
+    function finishCurrentSet() {
+      const m = state.match;
+      pushUndoSnapshot();
+      m.sets.push({
+        setNumber: m.currentSet,
+        ourScore: m.ourScore,
+        oppScore: m.oppScore,
+        winner: m.ourScore >= m.oppScore ? 'us' : 'opp'
+      });
+      m.currentSet += 1;
+      m.ourScore = 0;
+      m.oppScore = 0;
+      m.subsCount = 0;
+      m.liberoSwap = { active: false, replacedPlayerId: null, zone: null };
+      saveState();
+      closeOverlay();
+      render();
+      showToast(`Set ${m.currentSet} pronto!`, 'success');
+    }
+
+    function openSubModal(preselectedZone = null) {
+      const m = state.match;
+      const zones = [4, 3, 2, 5, 6, 1];
+      const onCourtIds = Object.values(m.court).filter(Boolean);
+      const bench = state.roster.filter(p => m.convocati.includes(p.id) && !onCourtIds.includes(p.id));
+      const activeZone = preselectedZone || 1;
+      window._subTargetZone = activeZone;
+
+      const renderInner = () => {
+        const zSel = window._subTargetZone;
+        const pOut = getPlayer(m.court[zSel]);
+        return `
+          <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-white">Sostituzione Live</h3>
+                <p class="text-[11px] text-slate-400">Cambi usati nel Set ${m.currentSet}: <strong class="text-emerald-400">${m.subsCount}/6</strong></p>
+              </div>
+              <button onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold">Chiudi</button>
+            </div>
+
+            <div class="text-[11px] font-bold uppercase text-slate-400 mb-1.5">1. Chi esce dal campo?</div>
+            <div class="grid grid-cols-3 gap-1.5 mb-3">
+              ${zones.map(z => {
+                const p = getPlayer(m.court[z]);
+                const sel = z === zSel;
+                return `
+                  <button onclick="window._subTargetZone=${z}; openSubModal(${z})" class="p-2 rounded-xl border text-center ${sel ? 'bg-amber-500/20 border-amber-400 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}">
+                    <div class="text-[9px] font-bold text-slate-400">Z${z}</div>
+                    <div class="text-xs font-extrabold truncate">${p ? '#' + p.number + ' ' + escapeHtml(getShortName(p)) : 'Vuoto'}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="text-[11px] font-bold uppercase text-emerald-400 mb-1.5">2. Chi entra al posto di ${pOut ? '#' + pOut.number + ' ' + escapeHtml(getShortName(pOut)) : 'Z' + zSel}?</div>
+            <div class="overflow-y-auto space-y-1.5 flex-1">
+              ${bench.length ? bench.map(p => `
+                <button onclick="executeSub(${zSel}, '${p.id}')" class="touch-btn w-full flex items-center justify-between p-2 rounded-xl bg-slate-800 border border-slate-700">
+                  <div class="flex items-center gap-2.5">
+                    ${renderPlayerAvatar(p, 'sm')}
+                    <div class="text-left">
+                      <div class="text-sm font-bold text-white">#${p.number} ${escapeHtml(p.name)}</div>
+                      <div class="text-[11px] text-slate-400">${ROLES[p.role]?.label || p.role}</div>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">Entra</span>
+                </button>
+              `).join('') : `<div class="text-center text-xs text-slate-500 py-4">Nessun giocatore disponibile in panchina.</div>`}
+            </div>
+          </div>
+        `;
+      };
+      openOverlay(renderInner());
+    }
+
+    function executeSub(zone, inPlayerId) {
+      const m = state.match;
+      pushUndoSnapshot();
+      const inPlayer = getPlayer(inPlayerId);
+      const outPlayer = getPlayer(m.court[zone]);
+      m.court[zone] = inPlayerId;
+      // Non conta come cambio regolamentare se entra/esce il libero
+      if (inPlayer?.role !== 'L' && outPlayer?.role !== 'L') {
+        m.subsCount += 1;
+      }
+      saveState();
+      closeOverlay();
+      render();
+      showToast(`Cambio in Z${zone}: entra #${inPlayer?.number || '?'}`, 'success');
+    }
+
+    /*************************************************************************
+     * 2. SEZIONE PARTITA (SETUP GUIDATO PER RUOLI, P1-P6 & ARCHIVIO)
+     *************************************************************************/
+    function renderMatchSetup(container) {
+      const m = state.match;
+      const zones = [4, 3, 2, 5, 6, 1];
+      const liberos = state.roster.filter(p => m.convocati.includes(p.id));
+      const filledCount = zones.filter(z => Boolean(m.court[z])).length;
+
+      container.innerHTML = `
+        <div class="p-4 space-y-5">
+          <div class="flex items-center justify-between">
+            <h1 class="text-xl font-black text-white">Setup Partita</h1>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-xs font-bold text-emerald-400">Set ${m.currentSet} • P${m.rotation}</span>
+          </div>
+
+          <!-- Info Partita -->
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5 space-y-3">
+            <div>
+              <label class="text-[11px] font-bold text-slate-400 uppercase">Avversario</label>
+              <input type="text" value="${escapeHtml(m.opponent)}" onchange="updateMatchField('opponent', this.value)"
+                class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-bold text-slate-400 uppercase">Data</label>
+                <input type="date" value="${escapeHtml(m.date)}" onchange="updateMatchField('date', this.value)"
+                  class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-400 uppercase">Formula</label>
+                <select onchange="updateMatchField('bestOf', Number(this.value))"
+                  class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-semibold">
+                  <option value="5" ${m.bestOf === 5 ? 'selected' : ''}>Al meglio dei 5</option>
+                  <option value="3" ${m.bestOf === 3 ? 'selected' : ''}>Al meglio dei 3</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-400 uppercase block mb-1.5">Chi inizia al servizio?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="updateMatchField('serving', 'us')" class="py-2 rounded-xl text-xs font-extrabold border ${m.serving === 'us' ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-400'}">Battiamo Noi</button>
+                <button onclick="updateMatchField('serving', 'opp')" class="py-2 rounded-xl text-xs font-extrabold border ${m.serving === 'opp' ? 'bg-rose-600 border-rose-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-400'}">Battono Loro</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formazione Iniziale Guidata per Ruoli + Selettore P1-P6 -->
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-extrabold text-white">Formazione Set ${m.currentSet} (${filledCount}/6)</h2>
+                <p class="text-[10px] text-slate-400">Metodo Zona Palleggiatore • Cambiando P i giocatori ruotano</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="clearLineup()" class="touch-btn px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-bold">Svuota</button>
+                <button onclick="autoFillLineup()" class="touch-btn px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[11px] font-bold">⚡ Rapida</button>
+              </div>
+            </div>
+
+            <!-- Selettore Rotazione di Partenza P1-P6 -->
+            <div>
+              <div class="text-[10px] font-bold uppercase text-indigo-300 mb-1.5">Rotazione di partenza (Palleggiatore in Z${m.rotation})</div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${[1, 2, 3, 4, 5, 6].map(r => `
+                  <button onclick="setSetupRotation(${r})" class="touch-btn py-2 rounded-xl text-xs font-black border ${
+                    m.rotation === r
+                      ? 'bg-indigo-600 border-indigo-400 text-white shadow-md'
+                      : 'bg-slate-900 border-slate-700 text-slate-400'
+                  }">P${r}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Rete + Griglia 6 Zone -->
+            <div>
+              <div class="h-1.5 w-full rounded-t-md bg-slate-600/80 mb-1.5"></div>
+              <div class="grid grid-cols-3 gap-2">
+                ${zones.map(z => {
+                  const p = getPlayer(m.court[z]);
+                  const expRole = getExpectedRoleForZone(z, m.rotation);
+                  const roleMeta = ROLES[expRole] || ROLES.S;
+                  if (!p) {
+                    return `
+                      <button onclick="openLineupPicker(${z})" class="touch-btn p-2.5 rounded-xl bg-slate-900/90 border border-dashed border-slate-600 flex flex-col items-center justify-center" style="min-height:104px">
+                        <div class="w-full flex items-center justify-between mb-1">
+                          <span class="text-[10px] font-black text-slate-400">Z${z}</span>
+                          <span class="text-[9px] font-black text-emerald-400">+</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl border flex items-center justify-center text-base font-black ${roleMeta.color}">
+                          ${expRole}
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-300 mt-1.5">${roleMeta.compact}</span>
+                      </button>
+                    `;
+                  }
+                  const outOfRole = p.role !== expRole;
+                  return `
+                    <button onclick="openLineupPicker(${z})" class="touch-btn p-2 rounded-xl bg-slate-900 border ${expRole === 'P' ? 'border-sky-500/60' : 'border-slate-700'} flex flex-col items-center" style="min-height:104px">
+                      <div class="w-full flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-black text-amber-400">Z${z}</span>
+                        <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded border ${roleMeta.color}">${expRole}${outOfRole ? '•' + p.role : ''}</span>
+                      </div>
+                      ${renderPlayerAvatar(p, 'sm')}
+                      <span class="text-[11px] font-bold text-white mt-1 truncate max-w-full">${escapeHtml(getShortName(p))}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-amber-400 uppercase block mb-1">Libero della Partita [L]</label>
+              <select onchange="updateMatchField('liberoId', this.value || null)" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-amber-500/40 text-white text-sm font-semibold">
+                <option value="">Nessun Libero</option>
+                ${liberos.map(p => `<option value="${p.id}" ${m.liberoId === p.id ? 'selected' : ''}>#${p.number} ${escapeHtml(p.name)} (${p.role})</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <!-- Convocati -->
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5">
+            <div class="flex justify-between items-center mb-2.5">
+              <h2 class="text-sm font-extrabold text-white">Convocati (${m.convocati.length}/${state.roster.length})</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${state.roster.map(p => {
+                const checked = m.convocati.includes(p.id);
+                return `
+                  <button onclick="toggleConvocato('${p.id}')" class="flex items-center gap-2 p-2 rounded-xl border text-left ${checked ? 'bg-emerald-500/15 border-emerald-500/40 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-500'}">
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-black shrink-0 ${checked ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800'}">${checked ? '✓' : ''}</span>
+                    <span class="text-xs font-bold truncate">#${p.number} ${escapeHtml(getShortName(p))}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- ARCHIVIO PARTITE -->
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-extrabold text-white">Archivio Partite (${state.archive.length})</h2>
+                <p class="text-[10px] text-slate-400">Riapri report e foto delle partite salvate</p>
+              </div>
+              ${m.events.length > 0 ? `
+                <button onclick="archiveCurrentMatch(false)" class="touch-btn shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">
+                  + Salva Attuale
+                </button>
+              ` : ''}
+            </div>
+
+            ${state.archive.length ? `
+              <div class="space-y-2">
+                ${state.archive.map(am => {
+                  const usS = (am.sets || []).filter(s => s.winner === 'us').length;
+                  const opS = (am.sets || []).filter(s => s.winner === 'opp').length;
+                  const partials = (am.sets || []).map(s => `${s.ourScore}-${s.oppScore}`).join(', ');
+                  return `
+                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-white truncate">vs ${escapeHtml(am.opponent)}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(am.date)} • Set <strong class="text-emerald-400">${usS}-${opS}</strong> ${partials ? `(${partials})` : `(${am.ourScore}-${am.oppScore})`}</div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openArchivedReport('${am.id}')" class="touch-btn px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">Report</button>
+                        <button onclick="confirmDeleteArchive('${am.id}')" class="touch-btn px-2 py-1.5 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 text-[11px] font-bold">✕</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="text-center py-3 text-[11px] text-slate-500 bg-slate-900/50 rounded-xl border border-dashed border-slate-800">
+                Nessuna partita in archivio. Quando inizi una nuova partita puoi salvare quella attuale qui.
+              </div>
+            `}
+          </div>
+
+          <!-- Regolazione iPhone & Azioni Partita -->
+          <div class="space-y-2.5 pt-1">
+            <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-white">Spazio sicuro superiore (iPhone)</span>
+                <span class="text-[10px] font-bold text-slate-400">${state.extraTopOffset === 0 ? 'Auto' : '+' + state.extraTopOffset + 'px'}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                ${[0, 15, 30].map(px => `
+                  <button onclick="setExtraTopOffset(${px})" class="py-1.5 rounded-xl text-xs font-bold border ${state.extraTopOffset === px ? 'bg-sky-600 border-sky-400 text-white' : 'bg-slate-900 border-slate-700 text-slate-400'}">
+                    ${px === 0 ? 'Auto' : '+' + px + 'px'}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <button onclick="switchTab('live')" class="touch-btn w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-sm shadow-lg">
+              Vai al Campo Live (Set ${m.currentSet}) →
+            </button>
+            <button onclick="confirmNewMatchModal()" class="touch-btn w-full py-3 rounded-2xl bg-rose-600/20 border border-rose-500/40 text-rose-300 font-bold text-xs">
+              Riavvia Nuova Partita da Zero (Set 1)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateMatchField(field, value) {
+      state.match[field] = value;
+      saveState();
+      render();
+    }
+
+    function toggleConvocato(id) {
+      const idx = state.match.convocati.indexOf(id);
+      if (idx >= 0) state.match.convocati.splice(idx, 1);
+      else state.match.convocati.push(id);
+      saveState();
+      render();
+    }
+
+    function setSetupRotation(targetRot) {
+      const m = state.match;
+      if (m.rotation === targetRot) return;
+      const steps = ((m.rotation - targetRot) % 6 + 6) % 6;
+      for (let i = 0; i < steps; i++) {
+        rotateCourt(1, true);
+      }
+      saveState();
+      render();
+      showToast(`Rotazione P${targetRot} (giocatori ruotati)`, 'info');
+    }
+
+    function clearLineup() {
+      const m = state.match;
+      m.court = { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null };
+      m.liberoSwap = { active: false, replacedPlayerId: null, zone: null };
+      saveState();
+      render();
+      showToast('Formazione svuotata', 'info');
+    }
+
+    function openLineupPicker(zone) {
+      const m = state.match;
+      const expectedRole = getExpectedRoleForZone(zone, m.rotation);
+      const roleMeta = ROLES[expectedRole] || ROLES.S;
+      const available = state.roster.filter(p => m.convocati.includes(p.id));
+      const recommended = available
+        .filter(p => p.role === expectedRole)
+        .sort((a, b) => a.number - b.number);
+      const others = available
+        .filter(p => p.role !== expectedRole)
+        .sort((a, b) => (a.role === 'L' ? 1 : 0) - (b.role === 'L' ? 1 : 0) || a.number - b.number);
+
+      const renderPlayerRow = (p, isRec) => {
+        const inZone = Object.keys(m.court).find(z => m.court[z] === p.id);
+        const rInfo = ROLES[p.role] || ROLES.S;
+        return `
+          <button onclick="assignZonePlayer(${zone}, '${p.id}')" class="touch-btn w-full flex items-center justify-between p-2 rounded-xl border ${isRec ? 'bg-slate-800 border-emerald-500/40' : 'bg-slate-800/60 border-slate-700/70'}">
+            <div class="flex items-center gap-2.5">
+              ${renderPlayerAvatar(p, 'sm')}
+              <div class="text-left">
+                <div class="text-sm font-bold text-white">#${p.number} ${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-slate-400">${rInfo.label}</div>
+              </div>
+            </div>
+            <div>
+              ${inZone ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">In Z${inZone}</span>` : ''}
+            </div>
+          </button>
+        `;
+      };
+
+      const html = `
+        <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom flex flex-col">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="font-extrabold text-base text-white">Zona ${zone} • Ruolo ${expectedRole}</h3>
+              <p class="text-[11px] text-slate-400">Previsto in P${m.rotation}: <strong class="text-slate-200">${roleMeta.label}</strong></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${m.court[zone] ? `<button onclick="assignZonePlayer(${zone}, null)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">Svuota</button>` : ''}
+              <button onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold">Chiudi</button>
+            </div>
+          </div>
+
+          <div class="overflow-y-auto space-y-3 flex-1">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 mb-1.5">★ Consigliati (${roleMeta.label})</div>
+              <div class="space-y-1.5">
+                ${recommended.length
+                  ? recommended.map(p => renderPlayerRow(p, true)).join('')
+                  : `<div class="text-xs text-slate-500 bg-slate-800/40 rounded-xl p-2.5 text-center">Nessun convocato con ruolo ${roleMeta.label}</div>`}
+              </div>
+            </div>
+
+            ${others.length ? `
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Altri giocatori (fuori ruolo)</div>
+                <div class="space-y-1.5">
+                  ${others.map(p => renderPlayerRow(p, false)).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+      openOverlay(html);
+    }
+
+    function assignZonePlayer(zone, playerId) {
+      const m = state.match;
+      if (!playerId) {
+        m.court[zone] = null;
+      } else {
+        const oldZone = Object.keys(m.court).find(z => m.court[z] === playerId);
+        if (oldZone) {
+          m.court[oldZone] = m.court[zone];
+        }
+        m.court[zone] = playerId;
+      }
+      saveState();
+      closeOverlay();
+      render();
+    }
+
+    function autoFillLineup() {
+      const m = state.match;
+      const conv = state.roster.filter(p => m.convocati.includes(p.id) && p.role !== 'L');
+      const pick = (role, exclude) =>
+        conv.find(p => p.role === role && !exclude.includes(p.id)) ||
+        conv.find(p => !exclude.includes(p.id));
+      const used = [];
+      [1, 2, 3, 4, 5, 6].forEach(z => {
+        const role = getExpectedRoleForZone(z, m.rotation);
+        const p = pick(role, used);
+        m.court[z] = p ? p.id : null;
+        if (p) used.push(p.id);
+      });
+      const lib = state.roster.find(p => m.convocati.includes(p.id) && p.role === 'L');
+      if (lib) m.liberoId = lib.id;
+      m.liberoSwap = { active: false, replacedPlayerId: null, zone: null };
+      saveState();
+      render();
+      showToast(`Formazione rapida in P${m.rotation} impostata!`, 'success');
+    }
+
+    function archiveCurrentMatch(silent = false) {
+      const m = state.match;
+      const entry = {
+        id: 'arch_' + Date.now(),
+        savedAt: Date.now(),
+        opponent: m.opponent,
+        date: m.date,
+        bestOf: m.bestOf,
+        convocati: [...m.convocati],
+        currentSet: m.currentSet,
+        sets: JSON.parse(JSON.stringify(m.sets)),
+        ourScore: m.ourScore,
+        oppScore: m.oppScore,
+        events: JSON.parse(JSON.stringify(m.events)),
+        rosterSnapshot: JSON.parse(JSON.stringify(state.roster))
+      };
+      state.archive.unshift(entry);
+      if (state.archive.length > 25) state.archive.pop();
+      saveState();
+      if (!silent) {
+        render();
+        showToast('Partita salvata nell\'Archivio!', 'success');
+      }
+    }
+
+    function openArchivedReport(archiveId) {
+      state.viewingArchiveId = archiveId;
+      state.reportFilterSet = 'all';
+      state.reportFilterRot = 'all';
+      state.reportSubTab = 'players';
+      switchTab('report');
+    }
+
+    function exitArchiveView() {
+      state.viewingArchiveId = null;
+      state.reportFilterSet = 'all';
+      state.reportFilterRot = 'all';
+      render();
+    }
+
+    function confirmDeleteArchive(archiveId) {
+      const am = state.archive.find(a => a.id === archiveId);
+      if (!am) return;
+      const html = `
+        <div class="w-full max-w-sm bg-slate-900 rounded-3xl border border-slate-700 p-5 text-center shadow-2xl">
+          <h3 class="text-lg font-black text-white">Eliminare dall'Archivio?</h3>
+          <p class="text-xs text-slate-400 mt-1.5">Partita vs <strong class="text-white">${escapeHtml(am.opponent)}</strong> (${escapeHtml(am.date)}) verrà rimossa.</p>
+          <div class="grid grid-cols-2 gap-2.5 mt-5">
+            <button onclick="closeOverlay()" class="py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">Annulla</button>
+            <button onclick="deleteArchivedMatch('${archiveId}')" class="py-3 rounded-xl bg-rose-600 text-white font-extrabold text-sm">Elimina</button>
+          </div>
+        </div>
+      `;
+      openOverlay(html, true);
+    }
+
+    function deleteArchivedMatch(archiveId) {
+      state.archive = state.archive.filter(a => a.id !== archiveId);
+      if (state.viewingArchiveId === archiveId) state.viewingArchiveId = null;
+      saveState();
+      closeOverlay();
+      render();
+      showToast('Partita rimossa dall\'archivio', 'info');
+    }
+
+    function confirmNewMatchModal() {
+      const hasEvents = state.match.events.length > 0;
+      const html = `
+        <div class="w-full max-w-sm bg-slate-900 rounded-3xl border border-slate-700 p-5 text-center shadow-2xl">
+          <h3 class="text-lg font-black text-white">Nuova Partita?</h3>
+          <p class="text-xs text-slate-400 mt-1.5">
+            ${hasEvents
+              ? 'Vuoi salvare la partita attuale nell\'Archivio prima di azzerare e ripartire dal Set 1?'
+              : 'I dati della partita attuale verranno azzerati. La rosa rimarrà salvata.'}
+          </p>
+          <div class="space-y-2 mt-5">
+            ${hasEvents ? `
+              <button onclick="resetMatchNow(true)" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-sm shadow-lg">Archivia e Inizia Nuova</button>
+            ` : ''}
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="closeOverlay()" class="py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">Annulla</button>
+              <button onclick="resetMatchNow(false)" class="py-3 rounded-xl bg-rose-600 text-white font-extrabold text-sm">${hasEvents ? 'Azzera Senza Salvare' : 'Azzera e Inizia'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      openOverlay(html, true);
+    }
+
+    function resetMatchNow(shouldArchive = false) {
+      if (shouldArchive && state.match.events.length > 0) {
+        archiveCurrentMatch(true);
+      }
+      const oldOpp = state.match.opponent;
+      const oldCourt = { ...state.match.court };
+      const oldConv = [...state.match.convocati];
+      const oldLib = state.match.liberoId;
+      state.match = createDefaultMatch(state.roster);
+      state.match.opponent = oldOpp;
+      state.match.court = oldCourt;
+      state.match.convocati = oldConv;
+      state.match.liberoId = oldLib;
+      state.viewingArchiveId = null;
+      saveState();
+      closeOverlay();
+      showToast(shouldArchive ? 'Partita archiviata! Nuova partita avviata.' : 'Nuova partita avviata!', 'success');
+      switchTab('live');
+    }
+
+    /*************************************************************************
+     * 3. SEZIONE ROSA (GESTIONE GIOCATORI & FOTO/CARICATURE)
+     *************************************************************************/
+    function renderRoster(container) {
+      const sorted = [...state.roster].sort((a, b) => a.number - b.number);
+      container.innerHTML = `
+        <div class="p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-xl font-black text-white">Rosa Squadra</h1>
+              <p class="text-xs text-slate-400">Tocca un giocatore per foto/caricatura o dati</p>
+            </div>
+            <button onclick="openEditPlayerModal(null)" class="touch-btn px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">
+              + Giocatore
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            ${sorted.map(p => {
+              const r = ROLES[p.role] || ROLES.S;
+              return `
+                <button onclick="openEditPlayerModal('${p.id}')" class="touch-btn w-full flex items-center justify-between p-2.5 rounded-2xl bg-slate-800/60 border border-slate-700/70">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${renderPlayerAvatar(p, 'md')}
+                    <div class="text-left min-w-0">
+                      <div class="text-sm font-extrabold text-white truncate">#${p.number} ${escapeHtml(p.name)}</div>
+                      <div class="flex items-center gap-1.5 mt-1">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${r.color}">${r.label}</span>
+                        ${p.avatar ? '<span class="text-[10px] font-bold text-emerald-400">📷 Foto</span>' : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <span class="text-slate-400 text-xs font-bold px-2">Modifica ›</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    let _editingAvatarDraft = null;
+
+    function openEditPlayerModal(playerId) {
+      const existing = playerId ? getPlayer(playerId) : null;
+      _editingAvatarDraft = existing ? existing.avatar : null;
+
+      const html = `
+        <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom overflow-y-auto">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-extrabold text-white">${existing ? 'Modifica Giocatore' : 'Nuovo Giocatore'}</h3>
+            <button onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold">Chiudi</button>
+          </div>
+
+          <!-- Anteprima & Caricamento Foto/Caricatura -->
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-800/60 border border-slate-700 mb-3">
+            <div id="edit-avatar-preview">
+              ${renderPlayerAvatar(existing || { number: '?', name: '', role: 'S', avatar: null }, 'lg')}
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <label class="touch-btn block text-center py-2 px-3 rounded-xl bg-sky-600 text-white text-xs font-extrabold cursor-pointer">
+                📷 Carica Foto / Caricatura
+                <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+              </label>
+              <button type="button" onclick="clearDraftAvatar()" class="w-full py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold">
+                Usa Maglia SVG predefinita
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="text-[11px] font-bold text-slate-400 uppercase">Numero</label>
+                <input id="edit-p-number" type="number" min="0" max="99" value="${existing ? existing.number : ''}" placeholder="es. 8"
+                  oninput="refreshEditPreview()"
+                  class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold" />
+              </div>
+              <div class="col-span-2">
+                <label class="text-[11px] font-bold text-slate-400 uppercase">Nome e Cognome</label>
+                <input id="edit-p-name" type="text" value="${existing ? escapeHtml(existing.name) : ''}" placeholder="es. Marco Rossi"
+                  class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-slate-400 uppercase">Ruolo</label>
+              <select id="edit-p-role" onchange="refreshEditPreview()" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold">
+                ${Object.keys(ROLES).map(k => `<option value="${k}" ${existing?.role === k ? 'selected' : ''}>${ROLES[k].label} (${k})</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+              ${existing ? `
+                <button onclick="deletePlayer('${existing.id}')" class="touch-btn px-4 py-3 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">Elimina</button>
+              ` : ''}
+              <button onclick="saveEditedPlayer('${existing ? existing.id : ''}')" class="touch-btn flex-1 py-3 rounded-xl bg-emerald-600 text-white text-sm font-extrabold shadow-lg">
+                Salva Giocatore
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      openOverlay(html);
+    }
+
+    function refreshEditPreview() {
+      const box = document.getElementById('edit-avatar-preview');
+      if (!box) return;
+      const num = document.getElementById('edit-p-number')?.value || '?';
+      const role = document.getElementById('edit-p-role')?.value || 'S';
+      box.innerHTML = renderPlayerAvatar({ number: num, name: '', role, avatar: _editingAvatarDraft }, 'lg');
+    }
+
+    function clearDraftAvatar() {
+      _editingAvatarDraft = null;
+      refreshEditPreview();
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 160;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          _editingAvatarDraft = canvas.toDataURL('image/jpeg', 0.78);
+          refreshEditPreview();
+          showToast('Immagine pronta! Premi Salva.', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveEditedPlayer(existingId) {
+      const numVal = parseInt(document.getElementById('edit-p-number')?.value, 10);
+      const nameVal = (document.getElementById('edit-p-name')?.value || '').trim();
+      const roleVal = document.getElementById('edit-p-role')?.value || 'S';
+
+      if (isNaN(numVal) || !nameVal) {
+        showToast('Inserisci numero e nome del giocatore', 'error');
+        return;
+      }
+
+      if (existingId) {
+        const p = getPlayer(existingId);
+        if (p) {
+          p.number = numVal;
+          p.name = nameVal;
+          p.role = roleVal;
+          p.avatar = _editingAvatarDraft;
+        }
+      } else {
+        const newId = 'p_' + Date.now();
+        state.roster.push({
+          id: newId,
+          number: numVal,
+          name: nameVal,
+          role: roleVal,
+          avatar: _editingAvatarDraft
+        });
+        state.match.convocati.push(newId);
+      }
+
+      saveState();
+      closeOverlay();
+      render();
+      showToast('Giocatore salvato!', 'success');
+    }
+
+    function deletePlayer(id) {
+      state.roster = state.roster.filter(p => p.id !== id);
+      state.match.convocati = state.match.convocati.filter(cid => cid !== id);
+      Object.keys(state.match.court).forEach(z => {
+        if (state.match.court[z] === id) state.match.court[z] = null;
+      });
+      if (state.match.liberoId === id) state.match.liberoId = null;
+      saveState();
+      closeOverlay();
+      render();
+      showToast('Giocatore eliminato', 'info');
+    }
+
+    /*************************************************************************
+     * 4. SEZIONE REPORT (TABELLA VOTI 1-10, ROTAZIONI, CRONOLOGIA, FOTO HD)
+     *************************************************************************/
+    function getFilteredEvents() {
+      const m = getActiveReportMatch();
+      return (m.events || []).filter(ev => {
+        if (state.reportFilterSet !== 'all' && ev.set !== Number(state.reportFilterSet)) return false;
+        if (state.reportFilterRot !== 'all' && ev.rotation !== Number(state.reportFilterRot)) return false;
+        return true;
+      });
+    }
+
+    function computePlayerStats(events, rosterList = null) {
+      const list = rosterList || getActiveReportRoster();
+      const map = {};
+      list.forEach(p => {
+        map[p.id] = {
+          player: p,
+          pts: 0, errs: 0,
+          attPt: 0, tipPt: 0, attErr: 0,
+          blkPt: 0, blkErr: 0,
+          srvTot: 0, srvAce: 0, srvEff: 0, srvIn: 0, srvErr: 0, srvRating: null,
+          recTot: 0, recPerf: 0, recGood: 0, recPoor: 0, recPos: 0, recErr: 0, recRating: null,
+          defErr: 0, faultErr: 0
+        };
+      });
+
+      events.forEach(ev => {
+        // Azione iniziale (Battuta o Ricezione)
+        if (ev.initial && ev.initial.playerId && map[ev.initial.playerId]) {
+          const st = map[ev.initial.playerId];
+          if (ev.initial.type === 'reception') {
+            st.recTot++;
+            if (ev.initial.quality === '#') { st.recPerf++; st.recPos++; }
+            else if (ev.initial.quality === '+') { st.recGood++; st.recPos++; }
+            else if (ev.initial.quality === '-') { st.recPoor++; }
+            else if (ev.initial.quality === '=') { st.recErr++; }
+          } else if (ev.initial.type === 'serve') {
+            st.srvTot++;
+            if (ev.initial.quality === 'ace') st.srvAce++;
+            else if (ev.initial.quality === 'effective') st.srvEff++;
+            else if (ev.initial.quality === 'in') st.srvIn++;
+            else if (ev.initial.quality === 'error') st.srvErr++;
+          }
+        }
+
+        // Esito finale
+        const out = ev.outcome;
+        if (out && out.playerId && map[out.playerId]) {
+          const st = map[out.playerId];
+          if (out.winner === 'us') {
+            st.pts++;
+            if (out.type === 'attack_pt') st.attPt++;
+            else if (out.type === 'tip_pt') st.tipPt++;
+            else if (out.type === 'block_pt') st.blkPt++;
+          } else {
+            st.errs++;
+            if (out.type === 'attack_err') st.attErr++;
+            else if (out.type === 'block_err') st.blkErr++;
+            else if (out.type === 'defense_err') st.defErr++;
+            else if (out.type === 'fault_err') st.faultErr++;
+          }
+        }
+      });
+
+      const arr = Object.values(map);
+      arr.forEach(s => {
+        if (s.srvTot > 0) {
+          s.srvRating = (s.srvAce * 10 + s.srvEff * 8 + s.srvIn * 6 + s.srvErr * 1) / s.srvTot;
+        }
+        if (s.recTot > 0) {
+          s.recRating = (s.recPerf * 10 + s.recGood * 7.5 + s.recPoor * 4 + s.recErr * 1) / s.recTot;
+        }
+      });
+
+      return arr.sort((a, b) => (b.pts - a.pts) || ((b.pts - b.errs) - (a.pts - a.errs)) || (a.player.number - b.player.number));
+    }
+
+    function renderRatingBadge(val) {
+      if (val === null || val === undefined) {
+        return `<span class="text-slate-600 font-bold">-</span>`;
+      }
+      const txt = val >= 9.95 ? '10' : val.toFixed(1);
+      let cls = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+      if (val >= 8) cls = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      else if (val >= 6) cls = 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+      else if (val >= 4.5) cls = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+      return `<span class="inline-block px-1.5 py-0.5 rounded-md border text-[10px] font-black ${cls}">${txt}</span>`;
+    }
+
+    function computeRotationStats(events) {
+      const byRot = {};
+      ROTATION_ORDER.forEach(r => {
+        byRot[r] = { rot: r, usPts: 0, oppPts: 0, soTot: 0, soWon: 0, brkTot: 0, brkWon: 0 };
+      });
+      events.forEach(ev => {
+        const r = byRot[ev.rotation];
+        if (!r) return;
+        if (ev.outcome.winner === 'us') r.usPts++;
+        else r.oppPts++;
+        if (ev.phase === 'reception') {
+          r.soTot++;
+          if (ev.outcome.winner === 'us') r.soWon++;
+        } else {
+          r.brkTot++;
+          if (ev.outcome.winner === 'us') r.brkWon++;
+        }
+      });
+      return ROTATION_ORDER.map(r => byRot[r]);
+    }
+
+    function renderReport(container) {
+      const m = getActiveReportMatch();
+      const rosterList = getActiveReportRoster();
+      const isArchive = Boolean(state.viewingArchiveId);
+      const events = getFilteredEvents();
+      const setNumbers = Array.from(new Set([...(m.sets || []).map(s => s.setNumber), m.currentSet || 1])).sort((a, b) => a - b);
+
+      let subContent = '';
+      if (state.reportSubTab === 'players') {
+        const stats = computePlayerStats(events, rosterList);
+        subContent = `
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto report-scroll">
+              <table class="w-full text-[11px] border-collapse whitespace-nowrap">
+                <thead>
+                  <tr class="bg-slate-800 text-[10px] font-black uppercase tracking-wider">
+                    <th rowspan="2" class="sticky left-0 z-10 bg-slate-800 text-left px-2.5 py-2 border-r border-slate-700 text-slate-200">Giocatore</th>
+                    <th colspan="2" class="px-1.5 py-1 border-r border-slate-700 text-emerald-400">Totale</th>
+                    <th colspan="5" class="px-1.5 py-1 border-r border-slate-700 text-sky-400">Battuta</th>
+                    <th colspan="5" class="px-1.5 py-1 border-r border-slate-700 text-indigo-300">Ricezione</th>
+                    <th colspan="3" class="px-1.5 py-1 border-r border-slate-700 text-amber-300">Attacco</th>
+                    <th colspan="2" class="px-1.5 py-1 border-r border-slate-700 text-purple-300">Muro</th>
+                    <th colspan="2" class="px-1.5 py-1 text-rose-400">Altri Err.</th>
+                  </tr>
+                  <tr class="bg-slate-800/80 text-[10px] font-bold border-b border-slate-700">
+                    <th class="px-1.5 py-1 text-emerald-400">PT</th>
+                    <th class="px-1.5 py-1 border-r border-slate-700 text-slate-300">+/-</th>
+                    <th class="px-1.5 py-1 text-white">Voto</th>
+                    <th class="px-1.5 py-1 text-emerald-400">Ace</th>
+                    <th class="px-1.5 py-1 text-sky-300">Eff</th>
+                    <th class="px-1.5 py-1 text-slate-300">In</th>
+                    <th class="px-1.5 py-1 border-r border-slate-700 text-rose-400 bg-rose-500/10">Err</th>
+                    <th class="px-1.5 py-1 text-white">Voto</th>
+                    <th class="px-1.5 py-1 text-emerald-400">Perf</th>
+                    <th class="px-1.5 py-1 text-sky-300">Buo</th>
+                    <th class="px-1.5 py-1 text-amber-300">Pes</th>
+                    <th class="px-1.5 py-1 border-r border-slate-700 text-rose-400 bg-rose-500/10">Err</th>
+                    <th class="px-1.5 py-1 text-emerald-300">Pt</th>
+                    <th class="px-1.5 py-1 text-emerald-200">Pal</th>
+                    <th class="px-1.5 py-1 border-r border-slate-700 text-rose-400 bg-rose-500/10">Err</th>
+                    <th class="px-1.5 py-1 text-emerald-300">Pt</th>
+                    <th class="px-1.5 py-1 border-r border-slate-700 text-rose-400 bg-rose-500/10">Err</th>
+                    <th class="px-1.5 py-1 text-rose-400 bg-rose-500/10">Difesa</th>
+                    <th class="px-1.5 py-1 text-rose-400 bg-rose-500/10">Falli</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${stats.map(s => {
+                    const diff = s.pts - s.errs;
+                    const errCell = (v) => `<td class="px-1.5 py-2 text-center bg-rose-500/5 font-bold ${v > 0 ? 'text-rose-400' : 'text-rose-400/35'}">${v}</td>`;
+                    return `
+                      <tr onclick="openPlayerDetailModal('${s.player.id}')" class="border-b border-slate-800/80 cursor-pointer">
+                        <td class="sticky left-0 z-10 bg-slate-900 px-2.5 py-2 border-r border-slate-800 font-bold text-white">
+                          #${s.player.number} ${escapeHtml(getShortName(s.player))}
+                        </td>
+                        <td class="px-1.5 py-2 text-center font-black text-emerald-400">${s.pts}</td>
+                        <td class="px-1.5 py-2 text-center border-r border-slate-800 font-bold ${diff > 0 ? 'text-emerald-300' : diff < 0 ? 'text-rose-400' : 'text-slate-500'}">${diff > 0 ? '+' + diff : diff}</td>
+                        <td class="px-1.5 py-2 text-center">${renderRatingBadge(s.srvRating)}</td>
+                        <td class="px-1.5 py-2 text-center ${s.srvAce ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${s.srvAce}</td>
+                        <td class="px-1.5 py-2 text-center ${s.srvEff ? 'text-sky-300 font-bold' : 'text-slate-500'}">${s.srvEff}</td>
+                        <td class="px-1.5 py-2 text-center ${s.srvIn ? 'text-slate-200' : 'text-slate-500'}">${s.srvIn}</td>
+                        <td class="px-1.5 py-2 text-center border-r border-slate-800 bg-rose-500/5 font-bold ${s.srvErr ? 'text-rose-400' : 'text-rose-400/35'}">${s.srvErr}</td>
+                        <td class="px-1.5 py-2 text-center">${renderRatingBadge(s.recRating)}</td>
+                        <td class="px-1.5 py-2 text-center ${s.recPerf ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${s.recPerf}</td>
+                        <td class="px-1.5 py-2 text-center ${s.recGood ? 'text-sky-300 font-bold' : 'text-slate-500'}">${s.recGood}</td>
+                        <td class="px-1.5 py-2 text-center ${s.recPoor ? 'text-amber-300 font-bold' : 'text-slate-500'}">${s.recPoor}</td>
+                        <td class="px-1.5 py-2 text-center border-r border-slate-800 bg-rose-500/5 font-bold ${s.recErr ? 'text-rose-400' : 'text-rose-400/35'}">${s.recErr}</td>
+                        <td class="px-1.5 py-2 text-center ${s.attPt ? 'text-emerald-300 font-bold' : 'text-slate-500'}">${s.attPt}</td>
+                        <td class="px-1.5 py-2 text-center ${s.tipPt ? 'text-emerald-200 font-bold' : 'text-slate-500'}">${s.tipPt}</td>
+                        <td class="px-1.5 py-2 text-center border-r border-slate-800 bg-rose-500/5 font-bold ${s.attErr ? 'text-rose-400' : 'text-rose-400/35'}">${s.attErr}</td>
+                        <td class="px-1.5 py-2 text-center ${s.blkPt ? 'text-emerald-300 font-bold' : 'text-slate-500'}">${s.blkPt}</td>
+                        <td class="px-1.5 py-2 text-center border-r border-slate-800 bg-rose-500/5 font-bold ${s.blkErr ? 'text-rose-400' : 'text-rose-400/35'}">${s.blkErr}</td>
+                        ${errCell(s.defErr)}
+                        ${errCell(s.faultErr)}
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-2.5 text-[10px] text-slate-400 space-y-1">
+            <div><strong class="text-sky-400">Voto Battuta (1–10):</strong> Ace 10 · Eff 8 · In 6 · Err 1</div>
+            <div><strong class="text-indigo-300">Voto Ricezione (1–10):</strong> Perf (#) 10 · Buona (+) 7.5 · Pessima (-) 4 · Err (=) 1</div>
+            <div class="text-slate-500">Tocca un giocatore nella tabella per il dettaglio per Set e Rotazione.</div>
+          </div>
+        `;
+      } else if (state.reportSubTab === 'rotations') {
+        const rots = computeRotationStats(events);
+        const activeRots = rots.filter(r => (r.usPts + r.oppPts) > 0);
+        const bestDiff = activeRots.length ? Math.max(...activeRots.map(r => r.usPts - r.oppPts)) : null;
+        const worstDiff = activeRots.length ? Math.min(...activeRots.map(r => r.usPts - r.oppPts)) : null;
+
+        subContent = `
+          <div class="grid grid-cols-2 gap-2.5">
+            ${rots.map(r => {
+              const diff = r.usPts - r.oppPts;
+              const hasData = (r.usPts + r.oppPts) > 0;
+              const isBest = hasData && diff === bestDiff && diff > 0;
+              const isWorst = hasData && diff === worstDiff && diff < 0;
+              const soPct = r.soTot ? Math.round((r.soWon / r.soTot) * 100) + '%' : '-';
+              const brkPct = r.brkTot ? Math.round((r.brkWon / r.brkTot) * 100) + '%' : '-';
+              return `
+                <div class="bg-slate-900 rounded-2xl p-3 border ${isBest ? 'border-emerald-400' : isWorst ? 'border-rose-400' : 'border-slate-800'}">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-base font-black text-indigo-300">P${r.rot}</span>
+                    ${isBest ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">TOP</span>' : ''}
+                    ${isWorst ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">CRITICA</span>' : ''}
+                  </div>
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-xl font-black text-white">${r.usPts} - ${r.oppPts}</span>
+                    <span class="text-sm font-black ${diff > 0 ? 'text-emerald-400' : diff < 0 ? 'text-rose-400' : 'text-slate-500'}">${diff > 0 ? '+' + diff : diff}</span>
+                  </div>
+                  <div class="mt-2 pt-2 border-t border-slate-800 text-[10px] space-y-0.5 text-slate-400">
+                    <div class="flex justify-between"><span>Cambio Palla:</span><strong class="text-slate-200">${soPct}</strong></div>
+                    <div class="flex justify-between"><span>Break Point:</span><strong class="text-slate-200">${brkPct}</strong></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const rev = [...events].reverse();
+        subContent = rev.length ? `
+          <div class="space-y-1.5">
+            ${rev.map(ev => `
+              <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-[10px] text-slate-400 font-bold">
+                    <span>S${ev.set}</span> • <span class="text-indigo-300">P${ev.rotation}</span>
+                  </div>
+                  <div class="text-slate-200 font-semibold truncate">${escapeHtml(formatEventSummary(ev, rosterList))}</div>
+                </div>
+                <span class="px-2 py-1 rounded-lg text-xs font-black shrink-0 ${ev.outcome.winner === 'us' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                  ${ev.scoreAfter.us}-${ev.scoreAfter.opp}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="text-center py-8 text-xs text-slate-500">Nessuno scambio registrato con questi filtri.</div>`;
+      }
+
+      container.innerHTML = `
+        <div class="p-3.5 space-y-3.5">
+          ${isArchive ? `
+            <div class="bg-indigo-500/20 border border-indigo-400/50 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+              <div class="text-[11px] font-bold text-indigo-200 truncate">📁 Archivio: vs ${escapeHtml(m.opponent)} (${escapeHtml(m.date)})</div>
+              <button onclick="exitArchiveView()" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-extrabold shrink-0">Torna al Live</button>
+            </div>
+          ` : ''}
+
+          <!-- Header & Export -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h1 class="text-xl font-black text-white">${isArchive ? 'Report Archivio' : 'Report Live'}</h1>
+              <p class="text-[11px] text-slate-400 truncate">vs ${escapeHtml(m.opponent)} • ${events.length} scambi</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="openReportImageModal()" class="touch-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold shadow flex items-center gap-1">
+                📸 Foto Report
+              </button>
+              <button onclick="copyWhatsAppReport()" title="Copia testo per WhatsApp" class="touch-btn px-2 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-emerald-300 text-[11px] font-bold">Testo</button>
+              <button onclick="exportCSV()" title="Esporta CSV" class="touch-btn px-2 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold">CSV</button>
+            </div>
+          </div>
+
+          <!-- Filtri Set & Rotazione -->
+          <div class="grid grid-cols-2 gap-2">
+            <select onchange="state.reportFilterSet=this.value; render()" class="px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+              <option value="all" ${state.reportFilterSet === 'all' ? 'selected' : ''}>Tutti i Set</option>
+              ${setNumbers.map(n => `<option value="${n}" ${String(state.reportFilterSet) === String(n) ? 'selected' : ''}>Set ${n}</option>`).join('')}
+            </select>
+            <select onchange="state.reportFilterRot=this.value; render()" class="px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+              <option value="all" ${state.reportFilterRot === 'all' ? 'selected' : ''}>Tutte le Rotazioni</option>
+              ${ROTATION_ORDER.map(r => `<option value="${r}" ${String(state.reportFilterRot) === String(r) ? 'selected' : ''}>Rotazione P${r}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Sub-tab -->
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+            <button onclick="state.reportSubTab='players'; render()" class="py-1.5 rounded-lg text-xs font-extrabold ${state.reportSubTab === 'players' ? 'bg-slate-800 text-emerald-400' : 'text-slate-400'}">Giocatori</button>
+            <button onclick="state.reportSubTab='rotations'; render()" class="py-1.5 rounded-lg text-xs font-extrabold ${state.reportSubTab === 'rotations' ? 'bg-slate-800 text-emerald-400' : 'text-slate-400'}">Rotazioni</button>
+            <button onclick="state.reportSubTab='history'; render()" class="py-1.5 rounded-lg text-xs font-extrabold ${state.reportSubTab === 'history' ? 'bg-slate-800 text-emerald-400' : 'text-slate-400'}">Cronologia</button>
+          </div>
+
+          ${subContent}
+        </div>
+      `;
+    }
+
+    function openPlayerDetailModal(playerId) {
+      const m = getActiveReportMatch();
+      const rosterList = getActiveReportRoster();
+      const p = getPlayer(playerId, rosterList);
+      if (!p) return;
+      const allEv = m.events || [];
+      const setNums = Array.from(new Set([...(m.sets || []).map(s => s.setNumber), m.currentSet || 1])).sort((a, b) => a - b);
+
+      const calcMini = (evs) => {
+        const st = computePlayerStats(evs, rosterList).find(x => x.player.id === playerId);
+        return st || {
+          pts: 0, errs: 0,
+          srvTot: 0, srvAce: 0, srvEff: 0, srvIn: 0, srvErr: 0, srvRating: null,
+          recTot: 0, recPerf: 0, recGood: 0, recPoor: 0, recErr: 0, recRating: null
+        };
+      };
+      const totSt = calcMini(allEv);
+
+      const html = `
+        <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom overflow-y-auto">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              ${renderPlayerAvatar(p, 'md')}
+              <div>
+                <h3 class="font-extrabold text-base text-white">#${p.number} ${escapeHtml(p.name)}</h3>
+                <span class="text-xs text-slate-400">${ROLES[p.role]?.label || p.role}</span>
+              </div>
+            </div>
+            <button onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold">Chiudi</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2.5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-sky-400">Battuta (${totSt.srvTot})</span>
+                ${renderRatingBadge(totSt.srvRating)}
+              </div>
+              <div class="grid grid-cols-4 text-center text-[10px] gap-1">
+                <div><div class="text-slate-400">Ace</div><div class="font-bold text-emerald-400">${totSt.srvAce}</div></div>
+                <div><div class="text-slate-400">Eff</div><div class="font-bold text-sky-300">${totSt.srvEff}</div></div>
+                <div><div class="text-slate-400">In</div><div class="font-bold text-slate-200">${totSt.srvIn}</div></div>
+                <div><div class="text-rose-400">Err</div><div class="font-bold text-rose-400">${totSt.srvErr}</div></div>
+              </div>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2.5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-indigo-300">Ricezione (${totSt.recTot})</span>
+                ${renderRatingBadge(totSt.recRating)}
+              </div>
+              <div class="grid grid-cols-4 text-center text-[10px] gap-1">
+                <div><div class="text-slate-400">Perf</div><div class="font-bold text-emerald-400">${totSt.recPerf}</div></div>
+                <div><div class="text-slate-400">Buo</div><div class="font-bold text-sky-300">${totSt.recGood}</div></div>
+                <div><div class="text-slate-400">Pes</div><div class="font-bold text-amber-300">${totSt.recPoor}</div></div>
+                <div><div class="text-rose-400">Err</div><div class="font-bold text-rose-400">${totSt.recErr}</div></div>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="text-xs font-extrabold uppercase text-slate-400 mb-2">Rendimento per Set</h4>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            ${setNums.map(sn => {
+              const st = calcMini(allEv.filter(e => e.set === sn));
+              const diff = st.pts - st.errs;
+              return `
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2 text-center">
+                  <div class="text-[10px] font-bold text-slate-400">SET ${sn}</div>
+                  <div class="text-sm font-black text-emerald-400">${st.pts} pt</div>
+                  <div class="text-[10px] text-rose-300">${st.errs} err (${diff >= 0 ? '+' + diff : diff})</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <h4 class="text-xs font-extrabold uppercase text-slate-400 mb-2">Rendimento per Rotazione (P1 → P2)</h4>
+          <div class="grid grid-cols-3 gap-2">
+            ${ROTATION_ORDER.map(r => {
+              const st = calcMini(allEv.filter(e => e.rotation === r));
+              const diff = st.pts - st.errs;
+              return `
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-2 text-center">
+                  <div class="text-[10px] font-bold text-indigo-300">P${r}</div>
+                  <div class="text-sm font-black text-white">${st.pts} <span class="text-[10px] text-slate-400">pt</span></div>
+                  <div class="text-[10px] ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">Saldo ${diff >= 0 ? '+' + diff : diff}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      openOverlay(html);
+    }
+
+    /*************************************************************************
+     * GENERAZIONE FOTO REPORT COMPLETA IN UN'UNICA IMMAGINE HD (OFFLINE)
+     *************************************************************************/
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function drawMiniJersey(ctx, x, y, size, player) {
+      const isLib = player.role === 'L';
+      ctx.save();
+      ctx.translate(x, y);
+      const s = size / 64;
+      ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.moveTo(18, 8); ctx.lineTo(26, 8);
+      ctx.quadraticCurveTo(32, 14, 38, 8);
+      ctx.lineTo(46, 8); ctx.lineTo(58, 18); ctx.lineTo(51, 28);
+      ctx.lineTo(46, 24); ctx.lineTo(46, 56); ctx.lineTo(18, 56);
+      ctx.lineTo(18, 24); ctx.lineTo(13, 28); ctx.lineTo(6, 18);
+      ctx.closePath();
+      ctx.fillStyle = isLib ? '#f59e0b' : '#2563eb';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.fillStyle = isLib ? '#0f172a' : '#ffffff';
+      ctx.font = '900 22px -apple-system, Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(player.number), 32, 36);
+      ctx.restore();
+    }
+
+    function drawRatingPillCanvas(ctx, cx, cy, val) {
+      if (val === null || val === undefined) {
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 14px -apple-system, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('-', cx, cy);
+        return;
+      }
+      const txt = val >= 9.95 ? '10' : val.toFixed(1);
+      let bg = 'rgba(244,63,94,0.22)', border = 'rgba(244,63,94,0.55)', fg = '#fda4af';
+      if (val >= 8) { bg = 'rgba(16,185,129,0.22)'; border = 'rgba(16,185,129,0.55)'; fg = '#6ee7b7'; }
+      else if (val >= 6) { bg = 'rgba(14,165,233,0.22)'; border = 'rgba(14,165,233,0.55)'; fg = '#7dd3fc'; }
+      else if (val >= 4.5) { bg = 'rgba(245,158,11,0.22)'; border = 'rgba(245,158,11,0.55)'; fg = '#fcd34d'; }
+
+      drawRoundRect(ctx, cx - 22, cy - 12, 44, 24, 7);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = fg;
+      ctx.font = '900 13px -apple-system, Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, cx, cy + 0.5);
+    }
+
+    async function buildReportCanvas() {
+      const m = getActiveReportMatch();
+      const rosterList = getActiveReportRoster();
+      const events = getFilteredEvents();
+      const allStats = computePlayerStats(events, rosterList);
+      let stats = allStats.filter(s =>
+        (m.convocati || []).includes(s.player.id) || s.pts > 0 || s.errs > 0 || s.srvTot > 0 || s.recTot > 0
+      );
+      if (!stats.length) stats = allStats;
+
+      const rots = computeRotationStats(events);
+      const ourSets = (m.sets || []).filter(s => s.winner === 'us').length;
+      const oppSets = (m.sets || []).filter(s => s.winner === 'opp').length;
+
+      const avatarImgs = {};
+      await Promise.all(stats.map(s => new Promise(resolve => {
+        if (!s.player.avatar) return resolve();
+        const img = new Image();
+        img.onload = () => { avatarImgs[s.player.id] = img; resolve(); };
+        img.onerror = () => resolve();
+        img.src = s.player.avatar;
+      })));
+
+      const W = 1320;
+      const padX = 32;
+      const contentW = W - padX * 2;
+      const headerH = 164;
+      const tableHeaderH = 68;
+      const rowH = 50;
+      const totalRowH = 48;
+      const tableH = tableHeaderH + stats.length * rowH + totalRowH;
+      const rotSectionTitleH = 42;
+      const rotGridH = 228;
+      const footerH = 60;
+      const H = 28 + headerH + 24 + tableH + 26 + rotSectionTitleH + rotGridH + 22 + footerH + 28;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#090f1e';
+      ctx.fillRect(0, 0, W, H);
+
+      // 1. HEADER PARTITA
+      let y = 28;
+      drawRoundRect(ctx, padX, y, contentW, headerH, 22);
+      const hdrGrad = ctx.createLinearGradient(padX, y, padX + contentW, y + headerH);
+      hdrGrad.addColorStop(0, '#0f172a');
+      hdrGrad.addColorStop(1, '#172554');
+      ctx.fillStyle = hdrGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      drawRoundRect(ctx, padX + 24, y + 20, 178, 26, 13);
+      ctx.fillStyle = 'rgba(16,185,129,0.2)';
+      ctx.fill();
+      ctx.fillStyle = '#34d399';
+      ctx.font = '900 12px -apple-system, Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('VOLLEYSCOUT LIVE', padX + 38, y + 33);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 34px -apple-system, Inter, sans-serif';
+      ctx.fillText(`vs ${m.opponent}`, padX + 24, y + 78);
+
+      const filterSetTxt = state.reportFilterSet === 'all' ? 'Tutti i Set' : `Set ${state.reportFilterSet}`;
+      const filterRotTxt = state.reportFilterRot === 'all' ? 'Tutte le Rotazioni' : `Rotazione P${state.reportFilterRot}`;
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 15px -apple-system, Inter, sans-serif';
+      ctx.fillText(`${m.date}  •  ${filterSetTxt}  •  ${filterRotTxt}  •  ${events.length} scambi registrati`, padX + 24, y + 114);
+
+      const partials = [...(m.sets || []).map(s => ({
+        label: `S${s.setNumber}: ${s.ourScore}-${s.oppScore}`,
+        won: s.winner === 'us'
+      }))];
+      if ((m.ourScore > 0 || m.oppScore > 0) || partials.length === 0) {
+        partials.push({ label: `S${m.currentSet}: ${m.ourScore}-${m.oppScore}`, won: null });
+      }
+      let px = padX + 24;
+      partials.forEach(pt => {
+        ctx.font = '800 12px -apple-system, Inter, sans-serif';
+        const tw = ctx.measureText(pt.label).width + 20;
+        drawRoundRect(ctx, px, y + 130, tw, 24, 8);
+        ctx.fillStyle = pt.won === true ? 'rgba(16,185,129,0.22)' : pt.won === false ? 'rgba(244,63,94,0.22)' : 'rgba(148,163,184,0.16)';
+        ctx.fill();
+        ctx.fillStyle = pt.won === true ? '#6ee7b7' : pt.won === false ? '#fda4af' : '#e2e8f0';
+        ctx.fillText(pt.label, px + 10, y + 142);
+        px += tw + 8;
+      });
+
+      const scoreBoxW = 280;
+      const scoreBoxX = padX + contentW - scoreBoxW - 22;
+      drawRoundRect(ctx, scoreBoxX, y + 22, scoreBoxW, 120, 18);
+      ctx.fillStyle = 'rgba(2,6,23,0.72)';
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#34d399';
+      ctx.font = '800 13px -apple-system, Inter, sans-serif';
+      ctx.fillText('NOI', scoreBoxX + 62, y + 48);
+      ctx.fillStyle = '#fb7185';
+      ctx.fillText('LORO', scoreBoxX + scoreBoxW - 62, y + 48);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 48px -apple-system, Inter, sans-serif';
+      ctx.fillText(`${ourSets}`, scoreBoxX + 62, y + 96);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '900 32px -apple-system, Inter, sans-serif';
+      ctx.fillText('-', scoreBoxX + scoreBoxW / 2, y + 94);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 48px -apple-system, Inter, sans-serif';
+      ctx.fillText(`${oppSets}`, scoreBoxX + scoreBoxW - 62, y + 96);
+
+      // 2. TABELLA GIOCATORI COMPLETA
+      y += headerH + 24;
+      drawRoundRect(ctx, padX, y, contentW, tableH, 18);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+
+      const cols = [
+        { key: 'player', w: 210, label: '', color: '#cbd5e1' },
+        { key: 'pts', w: 54, label: 'PT', color: '#34d399' },
+        { key: 'diff', w: 56, label: '+/-', color: '#cbd5e1' },
+        { key: 'srvRating', w: 64, label: 'Voto', color: '#ffffff' },
+        { key: 'srvAce', w: 50, label: 'Ace', color: '#34d399' },
+        { key: 'srvEff', w: 50, label: 'Eff', color: '#7dd3fc' },
+        { key: 'srvIn', w: 50, label: 'In', color: '#cbd5e1' },
+        { key: 'srvErr', w: 50, label: 'Err', color: '#fb7185', isErr: true },
+        { key: 'recRating', w: 64, label: 'Voto', color: '#ffffff' },
+        { key: 'recPerf', w: 50, label: 'Perf', color: '#34d399' },
+        { key: 'recGood', w: 50, label: 'Buo', color: '#7dd3fc' },
+        { key: 'recPoor', w: 50, label: 'Pes', color: '#fcd34d' },
+        { key: 'recErr', w: 50, label: 'Err', color: '#fb7185', isErr: true },
+        { key: 'attPt', w: 50, label: 'Pt', color: '#6ee7b7' },
+        { key: 'tipPt', w: 50, label: 'Pal', color: '#a7f3d0' },
+        { key: 'attErr', w: 50, label: 'Err', color: '#fb7185', isErr: true },
+        { key: 'blkPt', w: 52, label: 'Pt', color: '#6ee7b7' },
+        { key: 'blkErr', w: 52, label: 'Err', color: '#fb7185', isErr: true },
+        { key: 'defErr', w: 77, label: 'Difesa', color: '#fb7185', isErr: true },
+        { key: 'faultErr', w: 77, label: 'Falli', color: '#fb7185', isErr: true }
+      ];
+
+      ctx.save();
+      drawRoundRect(ctx, padX, y, contentW, tableH, 18);
+      ctx.clip();
+
+      ctx.fillStyle = '#162033';
+      ctx.fillRect(padX, y, contentW, tableHeaderH);
+
+      const groups = [
+        { name: 'GIOCATORE', start: 0, count: 1, color: '#e2e8f0' },
+        { name: 'TOTALE', start: 1, count: 2, color: '#34d399' },
+        { name: 'BATTUTA', start: 3, count: 5, color: '#38bdf8' },
+        { name: 'RICEZIONE', start: 8, count: 5, color: '#a5b4fc' },
+        { name: 'ATTACCO', start: 13, count: 3, color: '#fcd34d' },
+        { name: 'MURO', start: 16, count: 2, color: '#d8b4fe' },
+        { name: 'ALTRI ERR.', start: 18, count: 2, color: '#fb7185' }
+      ];
+
+      const colX = [];
+      let cxCursor = padX;
+      cols.forEach(c => { colX.push(cxCursor); cxCursor += c.w; });
+
+      groups.forEach((g, gi) => {
+        const gx = colX[g.start];
+        let gw = 0;
+        for (let i = 0; i < g.count; i++) gw += cols[g.start + i].w;
+        if (gi > 0) {
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(gx, y);
+          ctx.lineTo(gx, y + tableH);
+          ctx.stroke();
+        }
+        ctx.fillStyle = g.color;
+        ctx.font = '900 12px -apple-system, Inter, sans-serif';
+        ctx.textAlign = g.start === 0 ? 'left' : 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(g.name, g.start === 0 ? gx + 18 : gx + gw / 2, g.start === 0 ? y + tableHeaderH / 2 : y + 18);
+      });
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(padX + cols[0].w, y + 34);
+      ctx.lineTo(padX + contentW, y + 34);
+      ctx.stroke();
+
+      cols.forEach((c, i) => {
+        if (i === 0) return;
+        ctx.fillStyle = c.color;
+        ctx.font = '800 12px -apple-system, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(c.label, colX[i] + c.w / 2, y + 51);
+      });
+
+      let rowY = y + tableHeaderH;
+      const tot = {
+        pts: 0, errs: 0, srvTot: 0, srvAce: 0, srvEff: 0, srvIn: 0, srvErr: 0,
+        recTot: 0, recPerf: 0, recGood: 0, recPoor: 0, recErr: 0,
+        attPt: 0, tipPt: 0, attErr: 0, blkPt: 0, blkErr: 0, defErr: 0, faultErr: 0
+      };
+
+      stats.forEach((s, idx) => {
+        Object.keys(tot).forEach(k => { tot[k] += (s[k] || 0); });
+
+        ctx.fillStyle = idx % 2 === 0 ? '#0f172a' : '#131d31';
+        ctx.fillRect(padX, rowY, contentW, rowH);
+
+        cols.forEach((c, i) => {
+          if (c.isErr) {
+            ctx.fillStyle = 'rgba(244,63,94,0.08)';
+            ctx.fillRect(colX[i], rowY, c.w, rowH);
+          }
+        });
+
+        ctx.strokeStyle = 'rgba(51,65,85,0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, rowY);
+        ctx.lineTo(padX + contentW, rowY);
+        ctx.stroke();
+
+        const avX = padX + 12;
+        const avY = rowY + 8;
+        const avSize = 34;
+        if (avatarImgs[s.player.id]) {
+          ctx.save();
+          drawRoundRect(ctx, avX, avY, avSize, avSize, 9);
+          ctx.clip();
+          ctx.drawImage(avatarImgs[s.player.id], avX, avY, avSize, avSize);
+          ctx.restore();
+          ctx.strokeStyle = s.player.role === 'L' ? '#fbbf24' : '#ffffff';
+          ctx.lineWidth = 1.5;
+          drawRoundRect(ctx, avX, avY, avSize, avSize, 9);
+          ctx.stroke();
+        } else {
+          drawMiniJersey(ctx, avX, avY, avSize, s.player);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 14px -apple-system, Inter, sans-serif';
+        ctx.fillText(`#${s.player.number} ${getShortName(s.player)}`, avX + avSize + 10, rowY + 19);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 11px -apple-system, Inter, sans-serif';
+        ctx.fillText(ROLES[s.player.role]?.compact || s.player.role, avX + avSize + 10, rowY + 36);
+
+        const cy = rowY + rowH / 2;
+        const diff = s.pts - s.errs;
+        const drawNum = (colIdx, val, activeColor, zeroColor = '#475569', bold = false) => {
+          ctx.fillStyle = val > 0 ? activeColor : zeroColor;
+          ctx.font = `${bold || val > 0 ? '800' : '600'} 14px -apple-system, Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(val), colX[colIdx] + cols[colIdx].w / 2, cy);
+        };
+
+        drawNum(1, s.pts, '#34d399', '#64748b', true);
+        ctx.fillStyle = diff > 0 ? '#6ee7b7' : diff < 0 ? '#fb7185' : '#64748b';
+        ctx.font = '800 14px -apple-system, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(diff > 0 ? '+' + diff : String(diff), colX[2] + cols[2].w / 2, cy);
+
+        drawRatingPillCanvas(ctx, colX[3] + cols[3].w / 2, cy, s.srvRating);
+        drawNum(4, s.srvAce, '#34d399');
+        drawNum(5, s.srvEff, '#7dd3fc');
+        drawNum(6, s.srvIn, '#e2e8f0');
+        drawNum(7, s.srvErr, '#fb7185', 'rgba(251,113,133,0.35)', true);
+
+        drawRatingPillCanvas(ctx, colX[8] + cols[8].w / 2, cy, s.recRating);
+        drawNum(9, s.recPerf, '#34d399');
+        drawNum(10, s.recGood, '#7dd3fc');
+        drawNum(11, s.recPoor, '#fcd34d');
+        drawNum(12, s.recErr, '#fb7185', 'rgba(251,113,133,0.35)', true);
+
+        drawNum(13, s.attPt, '#6ee7b7');
+        drawNum(14, s.tipPt, '#a7f3d0');
+        drawNum(15, s.attErr, '#fb7185', 'rgba(251,113,133,0.35)', true);
+
+        drawNum(16, s.blkPt, '#6ee7b7');
+        drawNum(17, s.blkErr, '#fb7185', 'rgba(251,113,133,0.35)', true);
+
+        drawNum(18, s.defErr, '#fb7185', 'rgba(251,113,133,0.35)', true);
+        drawNum(19, s.faultErr, '#fb7185', 'rgba(251,113,133,0.35)', true);
+
+        rowY += rowH;
+      });
+
+      // TOTALE SQUADRA
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(padX, rowY, contentW, totalRowH);
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, rowY);
+      ctx.lineTo(padX + contentW, rowY);
+      ctx.stroke();
+
+      const tcy = rowY + totalRowH / 2;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 14px -apple-system, Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('TOTALE SQUADRA', padX + 18, tcy);
+
+      const totSrvR = tot.srvTot > 0 ? (tot.srvAce * 10 + tot.srvEff * 8 + tot.srvIn * 6 + tot.srvErr * 1) / tot.srvTot : null;
+      const totRecR = tot.recTot > 0 ? (tot.recPerf * 10 + tot.recGood * 7.5 + tot.recPoor * 4 + tot.recErr * 1) / tot.recTot : null;
+      const totDiff = tot.pts - tot.errs;
+      const drawTot = (i, val, color) => {
+        ctx.fillStyle = color;
+        ctx.font = '900 14px -apple-system, Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(val), colX[i] + cols[i].w / 2, tcy);
+      };
+
+      drawTot(1, tot.pts, '#34d399');
+      drawTot(2, totDiff > 0 ? '+' + totDiff : totDiff, totDiff >= 0 ? '#6ee7b7' : '#fb7185');
+      drawRatingPillCanvas(ctx, colX[3] + cols[3].w / 2, tcy, totSrvR);
+      drawTot(4, tot.srvAce, '#34d399');
+      drawTot(5, tot.srvEff, '#7dd3fc');
+      drawTot(6, tot.srvIn, '#e2e8f0');
+      drawTot(7, tot.srvErr, '#fb7185');
+      drawRatingPillCanvas(ctx, colX[8] + cols[8].w / 2, tcy, totRecR);
+      drawTot(9, tot.recPerf, '#34d399');
+      drawTot(10, tot.recGood, '#7dd3fc');
+      drawTot(11, tot.recPoor, '#fcd34d');
+      drawTot(12, tot.recErr, '#fb7185');
+      drawTot(13, tot.attPt, '#6ee7b7');
+      drawTot(14, tot.tipPt, '#a7f3d0');
+      drawTot(15, tot.attErr, '#fb7185');
+      drawTot(16, tot.blkPt, '#6ee7b7');
+      drawTot(17, tot.blkErr, '#fb7185');
+      drawTot(18, tot.defErr, '#fb7185');
+      drawTot(19, tot.faultErr, '#fb7185');
+
+      ctx.restore();
+      drawRoundRect(ctx, padX, y, contentW, tableH, 18);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 3. SEZIONE ROTAZIONI
+      y += tableH + 26;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '900 18px -apple-system, Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ANALISI ROTAZIONI (ZONA PALLEGGIATORE: P1 → P6 → P5 → P4 → P3 → P2)', padX + 4, y + 14);
+
+      y += rotSectionTitleH;
+      const activeRots = rots.filter(r => (r.usPts + r.oppPts) > 0);
+      const bestDiff = activeRots.length ? Math.max(...activeRots.map(r => r.usPts - r.oppPts)) : null;
+      const worstDiff = activeRots.length ? Math.min(...activeRots.map(r => r.usPts - r.oppPts)) : null;
+
+      const cardGap = 16;
+      const cardW = (contentW - cardGap * 2) / 3;
+      const cardH = 104;
+
+      rots.forEach((r, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const cx = padX + col * (cardW + cardGap);
+        const cy = y + row * (cardH + 18);
+
+        const diff = r.usPts - r.oppPts;
+        const hasData = (r.usPts + r.oppPts) > 0;
+        const isBest = hasData && diff === bestDiff && diff > 0;
+        const isWorst = hasData && diff === worstDiff && diff < 0;
+        const soPct = r.soTot ? Math.round((r.soWon / r.soTot) * 100) + '%' : '-';
+        const brkPct = r.brkTot ? Math.round((r.brkWon / r.brkTot) * 100) + '%' : '-';
+
+        drawRoundRect(ctx, cx, cy, cardW, cardH, 16);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.strokeStyle = isBest ? '#10b981' : isWorst ? '#f43f5e' : '#334155';
+        ctx.lineWidth = isBest || isWorst ? 2.5 : 1.5;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#a5b4fc';
+        ctx.font = '900 22px -apple-system, Inter, sans-serif';
+        ctx.fillText(`P${r.rot}`, cx + 18, cy + 28);
+
+        if (isBest || isWorst) {
+          const bTxt = isBest ? 'TOP' : 'CRITICA';
+          const bw = isBest ? 48 : 74;
+          drawRoundRect(ctx, cx + 62, cy + 16, bw, 22, 6);
+          ctx.fillStyle = isBest ? 'rgba(16,185,129,0.22)' : 'rgba(244,63,94,0.22)';
+          ctx.fill();
+          ctx.fillStyle = isBest ? '#6ee7b7' : '#fda4af';
+          ctx.font = '900 11px -apple-system, Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(bTxt, cx + 62 + bw / 2, cy + 27);
+        }
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 24px -apple-system, Inter, sans-serif';
+        ctx.fillText(`${r.usPts} - ${r.oppPts}`, cx + cardW - 68, cy + 29);
+
+        ctx.fillStyle = diff > 0 ? '#34d399' : diff < 0 ? '#fb7185' : '#94a3b8';
+        ctx.font = '900 18px -apple-system, Inter, sans-serif';
+        ctx.fillText(diff > 0 ? `+${diff}` : `${diff}`, cx + cardW - 18, cy + 29);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 13px -apple-system, Inter, sans-serif';
+        ctx.fillText('Cambio Palla:', cx + 18, cy + 68);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '800 14px -apple-system, Inter, sans-serif';
+        ctx.fillText(soPct, cx + 114, cy + 68);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 13px -apple-system, Inter, sans-serif';
+        ctx.fillText('Break Point:', cx + cardW / 2 + 6, cy + 68);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '800 14px -apple-system, Inter, sans-serif';
+        ctx.fillText(brkPct, cx + cardW / 2 + 94, cy + 68);
+      });
+
+      // 4. FOOTER LEGENDA
+      y += rotGridH + 22;
+      drawRoundRect(ctx, padX, y, contentW, footerH, 14);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 13px -apple-system, Inter, sans-serif';
+      ctx.fillText('Voti 1–10  |  Battuta: Ace 10 · Eff 8 · In 6 · Err 1   •   Ricezione: Perf (#) 10 · Buona (+) 7.5 · Pessima (-) 4 · Err (=) 1', padX + 20, y + 30);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#34d399';
+      ctx.font = '800 13px -apple-system, Inter, sans-serif';
+      ctx.fillText('VolleyScout Live', padX + contentW - 20, y + 30);
+
+      return canvas;
+    }
+
+    async function openReportImageModal() {
+      showToast('Generazione Foto Report HD...', 'info');
+      try {
+        const canvas = await buildReportCanvas();
+        const dataUrl = canvas.toDataURL('image/png');
+        window._lastReportCanvas = canvas;
+        window._lastReportDataUrl = dataUrl;
+
+        const m = getActiveReportMatch();
+        const html = `
+          <div class="w-full max-w-md bg-slate-900 rounded-t-3xl border-t border-slate-700 p-4 sheet-animate safe-bottom flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-extrabold text-base text-white">📸 Foto Report Completa</h3>
+                <p class="text-[11px] text-slate-400">vs ${escapeHtml(m.opponent)} • Alta risoluzione (HD)</p>
+              </div>
+              <button onclick="closeOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-bold">Chiudi</button>
+            </div>
+
+            <div class="overflow-y-auto rounded-2xl border border-slate-700 bg-slate-950 p-1.5 mb-3" style="max-height:52vh">
+              <img src="${dataUrl}" alt="Report VolleyScout" class="w-full h-auto rounded-xl block" />
+            </div>
+
+            <p class="text-[10px] text-slate-400 text-center mb-2.5">Su iPhone premi "Condividi / Salva" oppure tieni premuto sulla foto sopra → "Salva in Foto".</p>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="shareReportImage()" class="touch-btn py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow-lg">
+                📤 Condividi / Salva
+              </button>
+              <button onclick="downloadReportImage()" class="touch-btn py-3 rounded-xl bg-sky-600 text-white font-extrabold text-xs shadow-lg">
+                ⬇️ Scarica PNG
+              </button>
+            </div>
+          </div>
+        `;
+        openOverlay(html);
+      } catch (e) {
+        console.error(e);
+        showToast('Errore nella creazione della foto', 'error');
+      }
+    }
+
+    async function shareReportImage() {
+      const canvas = window._lastReportCanvas;
+      if (!canvas) return;
+      const m = getActiveReportMatch();
+      const fileName = `Report_${m.opponent.replace(/[^a-zA-Z0-9]/g, '_')}_${m.date}.png`;
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return downloadReportImage();
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: `Report VolleyScout vs ${m.opponent}`
+            });
+            showToast('Report condiviso!', 'success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        downloadReportImage();
+      }, 'image/png');
+    }
+
+    function downloadReportImage() {
+      const url = window._lastReportDataUrl;
+      if (!url) return;
+      const m = getActiveReportMatch();
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Report_${m.opponent.replace(/[^a-zA-Z0-9]/g, '_')}_${m.date}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Foto Report PNG scaricata!', 'success');
+    }
+
+    /*************************************************************************
+     * ESPORTAZIONE WHATSAPP (TESTO) & CSV
+     *************************************************************************/
+    function copyWhatsAppReport() {
+      const m = getActiveReportMatch();
+      const rosterList = getActiveReportRoster();
+      const events = getFilteredEvents();
+      const stats = computePlayerStats(events, rosterList).filter(s => s.pts > 0 || s.errs > 0 || s.recTot > 0 || s.srvTot > 0);
+      const rots = computeRotationStats(events);
+      const ourSets = (m.sets || []).filter(s => s.winner === 'us').length;
+      const oppSets = (m.sets || []).filter(s => s.winner === 'opp').length;
+
+      let txt = `🏐 *VOLLEYSCOUT LIVE - REPORT*\n`;
+      txt += `📅 ${m.date} | vs *${m.opponent}*\n`;
+      txt += `📊 Set: *${ourSets} - ${oppSets}* (Set ${m.currentSet}: ${m.ourScore}-${m.oppScore})\n\n`;
+
+      txt += `*TOP GIOCATORI:*\n`;
+      stats.slice(0, 8).forEach(s => {
+        const diff = s.pts - s.errs;
+        const srvV = s.srvRating ? ` | Batt: ${s.srvRating.toFixed(1)}/10` : '';
+        const recV = s.recRating ? ` | Ric: ${s.recRating.toFixed(1)}/10` : '';
+        txt += `• #${s.player.number} ${getShortName(s.player)}: *${s.pts} pt* (Saldo ${diff >= 0 ? '+' + diff : diff}) [Att:${s.attPt + s.tipPt} Mur:${s.blkPt} Ace:${s.srvAce}${srvV}${recV}]\n`;
+      });
+
+      txt += `\n*ROTAZIONI (Fatti-Subiti):*\n`;
+      rots.forEach(r => {
+        if (r.usPts + r.oppPts > 0) {
+          const d = r.usPts - r.oppPts;
+          txt += `• P${r.rot}: ${r.usPts}-${r.oppPts} (${d >= 0 ? '+' + d : d})\n`;
+        }
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Report copiato per WhatsApp!', 'success');
+      } catch (e) {
+        showToast('Impossibile copiare', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportCSV() {
+      const m = getActiveReportMatch();
+      const rosterList = getActiveReportRoster();
+      const events = getFilteredEvents();
+      const stats = computePlayerStats(events, rosterList);
+
+      const headers = [
+        'Numero', 'Nome', 'Ruolo', 'Punti', 'Saldo',
+        'Voto_Battuta', 'Ace', 'Batt_Eff', 'Batt_In', 'Batt_Err',
+        'Voto_Ricezione', 'Ric_Perf', 'Ric_Buona', 'Ric_Pessima', 'Ric_Err',
+        'Att_Pt', 'Palletta_Pt', 'Att_Err', 'Muro_Pt', 'Muro_Err', 'Difesa_Err', 'Falli_Err'
+      ];
+      const rows = stats.map(s => [
+        s.player.number, `"${s.player.name}"`, s.player.role, s.pts, s.pts - s.errs,
+        s.srvRating ? s.srvRating.toFixed(1) : '-', s.srvAce, s.srvEff, s.srvIn, s.srvErr,
+        s.recRating ? s.recRating.toFixed(1) : '-', s.recPerf, s.recGood, s.recPoor, s.recErr,
+        s.attPt, s.tipPt, s.attErr, s.blkPt, s.blkErr, s.defErr, s.faultErr
+      ].join(';'));
+
+      const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const a = document.createElement('a');
+      a.href = encodeURI(csvContent);
+      a.download = `VolleyScout_${m.opponent.replace(/[^a-zA-Z0-9]/g, '_')}_${m.date}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('File CSV scaricato!', 'success');
+    }
+
+    /*************************************************************************
+     * AVVIO SICURO DELL'APPLICAZIONE
+     *************************************************************************/
+    function bootstrapApp() {
+      try {
+        loadState();
+        initOfflineAndPWA();
+        initSafeArea();
+        render();
+      } catch (err) {
+        console.error('Errore avvio VolleyScout:', err);
+        const mc = document.getElementById('main-content');
+        if (mc) {
+          mc.innerHTML = `<div class="p-6 text-rose-300 text-sm">Errore di avvio: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+    window.addEventListener('resize', initSafeArea);
+    window.addEventListener('orientationchange', () => setTimeout(initSafeArea, 150));
+  </script>
+</body>
+</html>
