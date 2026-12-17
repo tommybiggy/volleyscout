@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#020617" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VolleyScout" />
+  <link rel="manifest" href="./manifest.json" id="pwa-manifest-link" />
   <title>VolleyScout Live - Scouting Pallavolo</title>
 
   <!-- Stili Offline integrati: assicurano grafica completa anche senza internet in palestra -->
@@ -15,7 +17,7 @@
     .hidden{display:none!important}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}
     .flex-col{flex-direction:column}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-wrap{flex-wrap:wrap}
     .items-center{align-items:center}.items-end{align-items:flex-end}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}
-    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.col-span-2{grid-column:span 2/span 2}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-rows-2{grid-template-rows:repeat(2,minmax(0,1fr))}.col-span-2{grid-column:span 2/span 2}
     .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}
     .space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:.375rem}.space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}.space-y-2\.5>:not([hidden])~:not([hidden]){margin-top:.625rem}.space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}.space-y-3\.5>:not([hidden])~:not([hidden]){margin-top:.875rem}.space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}.space-y-5>:not([hidden])~:not([hidden]){margin-top:1.25rem}
     .p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}
@@ -70,6 +72,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       background-color: #020617;
       color: #f8fafc;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -78,7 +81,20 @@
       overscroll-behavior: none;
     }
 
-    /* Ancorato rigorosamente all'area visibile reale del viewport (evita tagli in basso su iOS) */
+    /* Fix bug iOS PWA standalone con black-translucent: 100vh su html/body fa espandere la WebView fino al bordo fisico inferiore */
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      html, body {
+        height: 100vh !important;
+        min-height: 100vh !important;
+      }
+    }
+    html.pwa-standalone,
+    html.pwa-standalone body {
+      height: 100vh !important;
+      min-height: 100vh !important;
+    }
+
+    /* Ancorato ai 4 lati reali dello schermo */
     #app-shell {
       position: fixed;
       top: 0;
@@ -86,7 +102,6 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 100%;
       max-width: 480px;
       margin: 0 auto;
       display: flex;
@@ -106,14 +121,14 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 12px;
+      padding-bottom: 6px;
     }
 
     #bottom-nav {
       flex-shrink: 0;
       background-color: #0f172a;
       border-top: 1px solid #1e293b;
-      padding-top: 7px;
+      padding-top: 8px;
       padding-bottom: max(var(--safe-bottom), 10px);
       z-index: 30;
     }
@@ -168,7 +183,6 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 100%;
       z-index: 60;
       background-color: rgba(2, 6, 23, 0.78);
       backdrop-filter: blur(4px);
@@ -364,11 +378,42 @@
       reportFilterSet: 'all',
       reportFilterRot: 'all',
       reportSubTab: 'players',
-      draftRally: null
+      draftRally: null,
+      canInstallAndroid: false
     };
 
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      state.canInstallAndroid = true;
+      render();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      state.canInstallAndroid = false;
+      render();
+      showToast('VolleyScout installata come app!', 'success');
+    });
+
+    async function triggerAndroidInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('Su Chrome tocca i 3 puntini in alto → Installa app', 'info');
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        state.canInstallAndroid = false;
+        render();
+      }
+    }
+
     /*************************************************************************
-     * PERSISTENZA LOCALE, SAFE AREA IPHONE & SUPPORTO OFFLINE
+     * PERSISTENZA LOCALE, SAFE AREA IPHONE & SUPPORTO PWA ANDROID / OFFLINE
      *************************************************************************/
     function loadState() {
       try {
@@ -424,8 +469,10 @@
         const isStandalone = window.navigator.standalone === true ||
           (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 
-        // Garantisce lo spazio superiore su iPhone standalone se env(safe-area-inset-top) è 0,
-        // mantenendo il contenitore esattamente dentro l'area visibile reale (nessun taglio in basso)
+        if (isStandalone) {
+          document.documentElement.classList.add('pwa-standalone');
+        }
+
         if (isIOS && isStandalone) {
           const isLandscape = window.innerWidth > window.innerHeight;
           const probe = document.createElement('div');
@@ -442,47 +489,73 @@
       }
     }
 
+    function generateAppIconDataUrl(size = 180) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      const scale = size / 180;
+      ctx.scale(scale, scale);
+
+      const grad = ctx.createLinearGradient(0, 0, 180, 180);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 180, 180);
+
+      ctx.beginPath();
+      ctx.arc(90, 76, 44, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(90, 76, 30, 0.2, Math.PI * 1.15);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(90, 76, 18, Math.PI * 0.9, Math.PI * 2.1);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 21px -apple-system, Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('VOLLEY', 90, 152);
+
+      return canvas.toDataURL('image/png');
+    }
+
     function initOfflineAndPWA() {
       try {
-        const iconCanvas = document.createElement('canvas');
-        iconCanvas.width = 180;
-        iconCanvas.height = 180;
-        const ctx = iconCanvas.getContext('2d');
-        if (ctx) {
-          const grad = ctx.createLinearGradient(0, 0, 180, 180);
-          grad.addColorStop(0, '#0f172a');
-          grad.addColorStop(1, '#1e293b');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 180, 180);
-
-          ctx.beginPath();
-          ctx.arc(90, 78, 46, 0, Math.PI * 2);
-          ctx.fillStyle = '#10b981';
-          ctx.fill();
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(90, 78, 32, 0.2, Math.PI * 1.15);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(90, 78, 20, Math.PI * 0.9, Math.PI * 2.1);
-          ctx.stroke();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '900 22px -apple-system, Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('VOLLEY', 90, 155);
-
+        const icon180 = generateAppIconDataUrl(180);
+        if (icon180) {
           let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
           if (!appleIcon) {
             appleIcon = document.createElement('link');
             appleIcon.rel = 'apple-touch-icon';
             document.head.appendChild(appleIcon);
           }
-          appleIcon.href = iconCanvas.toDataURL('image/png');
+          appleIcon.href = icon180;
+
+          let stdIcon = document.querySelector('link[rel="icon"]');
+          if (!stdIcon) {
+            stdIcon = document.createElement('link');
+            stdIcon.rel = 'icon';
+            stdIcon.type = 'image/png';
+            document.head.appendChild(stdIcon);
+          }
+          stdIcon.href = icon180;
+        }
+
+        // Se manifest.json non è ancora stato caricato su GitHub, inietta un manifest di riserva
+        if (location.protocol.startsWith('http')) {
+          fetch('./manifest.json', { method: 'HEAD' }).then(res => {
+            if (!res.ok) injectFallbackManifest();
+          }).catch(() => injectFallbackManifest());
         }
       } catch (e) {}
 
@@ -491,6 +564,105 @@
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
       } catch (e) {}
+    }
+
+    function injectFallbackManifest() {
+      try {
+        const link = document.getElementById('pwa-manifest-link');
+        if (!link) return;
+        const icon192 = generateAppIconDataUrl(192);
+        const icon512 = generateAppIconDataUrl(512);
+        const fallback = {
+          name: 'VolleyScout Live',
+          short_name: 'VolleyScout',
+          start_url: location.href,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#020617',
+          theme_color: '#020617',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(fallback)], { type: 'application/manifest+json' });
+        link.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadPwaManifest() {
+      const manifestObj = {
+        id: './',
+        name: 'VolleyScout Live',
+        short_name: 'VolleyScout',
+        description: 'Scouting pallavolo live rapido',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#020617',
+        theme_color: '#020617',
+        icons: [
+          { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      };
+      downloadTextFile('manifest.json', JSON.stringify(manifestObj, null, 2), 'application/manifest+json');
+      showToast('manifest.json scaricato!', 'success');
+    }
+
+    function downloadPwaIcon(size) {
+      const dataUrl = generateAppIconDataUrl(size);
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `icon-${size}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(`icon-${size}.png scaricata!`, 'success');
+    }
+
+    function downloadPwaSw() {
+      const swLines = [
+        "const CACHE_NAME = 'volleyscout-offline-v1';",
+        "const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
+        "self.addEventListener('install', (e) => {",
+        "  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));",
+        "  self.skipWaiting();",
+        "});",
+        "self.addEventListener('activate', (e) => {",
+        "  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));",
+        "  self.clients.claim();",
+        "});",
+        "self.addEventListener('fetch', (e) => {",
+        "  if (e.request.method !== 'GET') return;",
+        "  e.respondWith(",
+        "    fetch(e.request).then((res) => {",
+        "      if (res && res.status === 200 && res.type === 'basic') {",
+        "        const copy = res.clone();",
+        "        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));",
+        "      }",
+        "      return res;",
+        "    }).catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))",
+        "  );",
+        "});"
+      ];
+      downloadTextFile('sw.js', swLines.join('\n'), 'application/javascript');
+      showToast('sw.js scaricato!', 'success');
     }
 
     function setExtraTopOffset(px) {
@@ -557,7 +729,7 @@
     function renderPlayerAvatar(player, size = 'md') {
       if (!player) return '';
       const isLib = player.role === 'L';
-      const dims = size === 'sm' ? 'w-10 h-10' : size === 'lg' ? 'w-16 h-16' : 'w-12 h-12';
+      const dims = size === 'sm' ? 'w-10 h-10' : size === 'lg' ? 'w-16 h-16' : size === 'court' ? 'w-14 h-14' : 'w-12 h-12';
       const badgeSize = size === 'sm' ? 'text-[9px] px-1' : 'text-[10px] px-1.5';
 
       if (player.avatar) {
@@ -657,9 +829,18 @@
       const lastEv = setEvents[setEvents.length - 1];
 
       container.innerHTML = `
-        <div class="flex flex-col min-h-full">
+        <div class="flex flex-col h-full min-h-full">
+          ${state.canInstallAndroid ? `
+            <div class="px-3 pt-1.5 shrink-0">
+              <button onclick="triggerAndroidInstall()" class="touch-btn w-full py-2 px-3 rounded-xl bg-emerald-600/20 border border-emerald-400 text-emerald-200 text-xs font-extrabold flex items-center justify-between">
+                <span>📲 Installa VolleyScout come App</span>
+                <span class="px-2 py-0.5 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black">INSTALLA</span>
+              </button>
+            </div>
+          ` : ''}
+
           <!-- BARRA SUPERIORE & SCOREBOARD -->
-          <div class="px-3 pt-2 pb-1 space-y-2">
+          <div class="px-3 pt-2 pb-1 space-y-2 shrink-0">
             <div class="flex items-center justify-between gap-1.5">
               <div class="flex items-center gap-1.5">
                 <button onclick="openSetMenuModal()" class="touch-btn px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-black text-white">
@@ -724,7 +905,7 @@
           </div>
 
           <!-- ISTRUZIONE CONTESTUALE + LIBERO RAPIDO -->
-          <div class="px-3 pt-1 pb-1 flex items-center justify-between gap-2">
+          <div class="px-3 pt-1 pb-1 flex items-center justify-between gap-2 shrink-0">
             <span class="text-xs font-bold truncate ${m.serving === 'opp' ? 'text-amber-300' : 'text-emerald-300'}">
               ${m.serving === 'opp'
                 ? '👇 Tocca il giocatore che riceve'
@@ -737,44 +918,44 @@
             ` : ''}
           </div>
 
-          <!-- IL CAMPO DA PALLAVOLO -->
-          <div class="px-3 py-1">
+          <!-- IL CAMPO DA PALLAVOLO (SI ESPANDE PER RIEMPIRE TUTTO LO SPAZIO UTILE) -->
+          <div class="px-3 py-1 flex-1 flex flex-col" style="min-height:255px">
             <!-- Rete con antenne -->
-            <div class="h-2.5 w-full bg-slate-200 rounded-t-md flex items-center justify-between px-1 mb-0.5 border-b-2 border-slate-950"
+            <div class="h-2.5 w-full shrink-0 bg-slate-200 rounded-t-md flex items-center justify-between px-1 mb-0.5 border-b-2 border-slate-950"
                  style="background-image: repeating-linear-gradient(90deg, #e2e8f0 0, #e2e8f0 6px, #475569 6px, #475569 8px);">
               <span class="w-1.5 h-3.5 bg-rose-500 rounded-sm -mt-1"></span>
               <span class="w-1.5 h-3.5 bg-rose-500 rounded-sm -mt-1"></span>
             </div>
 
-            <div class="court-surface rounded-b-2xl rounded-t-sm p-2 relative">
+            <div class="court-surface rounded-b-2xl rounded-t-sm p-2 relative flex-1 flex flex-col">
               <!-- Linea dei 3 metri -->
-              <div class="absolute left-0 right-0 border-t-2 border-white/85 pointer-events-none" style="top:47%"></div>
+              <div class="absolute left-0 right-0 border-t-2 border-white/85 pointer-events-none" style="top:50%"></div>
 
-              <div class="grid grid-cols-3 gap-2 relative z-10">
+              <div class="grid grid-cols-3 grid-rows-2 gap-2 relative z-10 flex-1">
                 ${courtZones.map(z => {
                   const p = getPlayer(m.court[z]);
                   const expRole = getExpectedRoleForZone(z, m.rotation);
                   const isServer = (z === 1 && m.serving === 'us');
                   if (!p) {
                     return `
-                      <button onclick="onCourtPlayerTap(${z})" class="touch-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-950/65 border border-dashed border-amber-300/60">
-                        <div class="w-full flex justify-between items-center px-1 mb-0.5">
-                          <span class="text-[9px] font-black text-white/70">Z${z}</span>
-                          <span class="text-[9px] font-bold px-1 rounded bg-amber-400/25 text-amber-200">${expRole}</span>
+                      <button onclick="onCourtPlayerTap(${z})" class="touch-btn h-full flex flex-col items-center justify-between py-2.5 px-1.5 rounded-2xl bg-slate-950/65 border border-dashed border-amber-300/60">
+                        <div class="w-full flex justify-between items-center px-0.5">
+                          <span class="text-[10px] font-black text-white/70">Z${z}</span>
+                          <span class="text-[10px] font-bold px-1 rounded bg-amber-400/25 text-amber-200">${expRole}</span>
                         </div>
-                        <div class="w-12 h-12 rounded-2xl bg-slate-900/80 border border-dashed border-slate-500 flex items-center justify-center text-lg font-black text-amber-300">${expRole}</div>
-                        <span class="text-[10px] font-bold text-amber-200 mt-1">+ Inserisci</span>
+                        <div class="w-14 h-14 rounded-2xl bg-slate-900/80 border border-dashed border-slate-500 flex items-center justify-center text-xl font-black text-amber-300">${expRole}</div>
+                        <span class="text-[11px] font-bold text-amber-200">+ Inserisci</span>
                       </button>
                     `;
                   }
                   return `
-                    <button onclick="onCourtPlayerTap(${z})" class="touch-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-slate-950/70 border ${isServer ? 'serving-glow border-emerald-400' : 'border-white/25'}">
-                      <div class="w-full flex justify-between items-center px-1 mb-0.5">
-                        <span class="text-[9px] font-black text-white/70">Z${z}</span>
-                        <span class="text-[9px] font-bold px-1 rounded bg-white/15 text-white">${p.role}</span>
+                    <button onclick="onCourtPlayerTap(${z})" class="touch-btn h-full flex flex-col items-center justify-between py-2.5 px-1.5 rounded-2xl bg-slate-950/70 border ${isServer ? 'serving-glow border-emerald-400' : 'border-white/25'}">
+                      <div class="w-full flex justify-between items-center px-0.5">
+                        <span class="text-[10px] font-black text-white/70">Z${z}</span>
+                        <span class="text-[10px] font-bold px-1 rounded bg-white/15 text-white">${p.role}</span>
                       </div>
-                      ${renderPlayerAvatar(p, 'md')}
-                      <span class="text-[11px] font-bold text-white mt-1 truncate max-w-full px-1">${escapeHtml(getShortName(p))}</span>
+                      ${renderPlayerAvatar(p, 'court')}
+                      <span class="text-xs font-bold text-white truncate max-w-full px-1">${escapeHtml(getShortName(p))}</span>
                     </button>
                   `;
                 }).join('')}
@@ -783,27 +964,27 @@
           </div>
 
           <!-- AZIONI RAPIDE SOTTO AL CAMPO (GRANDI & IMMEDIATE) -->
-          <div class="px-3 pt-2.5 pb-1 flex-1 flex flex-col justify-center">
+          <div class="px-3 pt-2 pb-1 shrink-0">
             ${m.serving === 'opp' ? `
-              <button onclick="quickOppServeError()" class="touch-btn w-full py-5 px-4 rounded-2xl bg-emerald-600 text-white shadow-lg flex flex-col items-center justify-center border-2 border-emerald-400" style="min-height:84px">
+              <button onclick="quickOppServeError()" class="touch-btn w-full py-5 px-4 rounded-2xl bg-emerald-600 text-white shadow-lg flex flex-col items-center justify-center border-2 border-emerald-400" style="min-height:88px">
                 <span class="text-base font-black leading-tight">✓ Errore Battuta Loro (+1 Noi)</span>
                 <span class="text-[11px] font-semibold text-emerald-100 mt-1">Sbagliano il servizio • Cambio palla immediato</span>
               </button>
             ` : `
               <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="onOurServeChoice('ace')" class="touch-btn py-4 px-2.5 rounded-2xl bg-emerald-600 border-2 border-emerald-400 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:82px">
+                <button onclick="onOurServeChoice('ace')" class="touch-btn py-4 px-2.5 rounded-2xl bg-emerald-600 border-2 border-emerald-400 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:84px">
                   <span class="text-base font-black leading-tight">⚡ ACE</span>
                   <span class="text-[11px] font-bold text-emerald-100 mt-1">Punto diretto (+1 Noi)</span>
                 </button>
-                <button onclick="onOurServeChoice('effective')" class="touch-btn py-4 px-2.5 rounded-2xl bg-sky-600 border-2 border-sky-400 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:82px">
+                <button onclick="onOurServeChoice('effective')" class="touch-btn py-4 px-2.5 rounded-2xl bg-sky-600 border-2 border-sky-400 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:84px">
                   <span class="text-base font-black leading-tight">🎯 EFFICACE</span>
                   <span class="text-[11px] font-bold text-sky-100 mt-1">Mette in crisi • Si gioca</span>
                 </button>
-                <button onclick="onOurServeChoice('in')" class="touch-btn py-4 px-2.5 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:82px">
+                <button onclick="onOurServeChoice('in')" class="touch-btn py-4 px-2.5 rounded-2xl bg-slate-800 border-2 border-slate-600 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:84px">
                   <span class="text-base font-black leading-tight">🏐 IN CAMPO</span>
                   <span class="text-[11px] font-bold text-slate-300 mt-1">Battuta normale • Si gioca</span>
                 </button>
-                <button onclick="onOurServeChoice('error')" class="touch-btn py-4 px-2.5 rounded-2xl bg-rose-600 border-2 border-rose-400 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:82px">
+                <button onclick="onOurServeChoice('error')" class="touch-btn py-4 px-2.5 rounded-2xl bg-rose-600 border-2 border-rose-400 text-white shadow-lg flex flex-col items-center justify-center text-center" style="min-height:84px">
                   <span class="text-base font-black leading-tight">✕ ERRORE</span>
                   <span class="text-[11px] font-bold text-rose-100 mt-1">Fuori / Rete (+1 Loro)</span>
                 </button>
@@ -812,7 +993,7 @@
           </div>
 
           <!-- ULTIMO SCAMBIO -->
-          <div class="px-3 pt-1.5">
+          <div class="px-3 pt-1 pb-1 shrink-0">
             <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-400 flex items-center justify-between gap-2">
               ${lastEv ? `
                 <span class="truncate">${formatEventSummary(lastEv)}</span>
@@ -1344,7 +1525,7 @@
     }
 
     /*************************************************************************
-     * 2. SEZIONE PARTITA (SETUP GUIDATO PER RUOLI, P1-P6 & ARCHIVIO)
+     * 2. SEZIONE PARTITA (SETUP GUIDATO PER RUOLI, P1-P6, ARCHIVIO & PWA)
      *************************************************************************/
     function renderMatchSetup(container) {
       const m = state.match;
@@ -1358,6 +1539,12 @@
             <h1 class="text-xl font-black text-white">Setup Partita</h1>
             <span class="px-2.5 py-1 rounded-full bg-slate-800 text-xs font-bold text-emerald-400">Set ${m.currentSet} • P${m.rotation}</span>
           </div>
+
+          ${state.canInstallAndroid ? `
+            <button onclick="triggerAndroidInstall()" class="touch-btn w-full py-3.5 px-4 rounded-2xl bg-emerald-600 border-2 border-emerald-400 text-white font-black text-sm shadow-lg">
+              📲 Installa App su questo Android (Schermo intero)
+            </button>
+          ` : ''}
 
           <!-- Info Partita -->
           <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5 space-y-3">
@@ -1520,6 +1707,20 @@
                 Nessuna partita in archivio. Quando inizi una nuova partita puoi salvare quella attuale qui.
               </div>
             `}
+          </div>
+
+          <!-- File PWA per Android & Modalità Offline (da caricare una sola volta su GitHub) -->
+          <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5 space-y-2.5">
+            <div>
+              <h2 class="text-xs font-extrabold text-white">File App Android & Modalità Offline (GitHub)</h2>
+              <p class="text-[10px] text-slate-400 mt-0.5">Scarica questi 4 file e caricali su GitHub accanto a index.html: abilita l'installazione a schermo intero su Android (senza barre Chrome) e l'uso senza internet.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="downloadPwaManifest()" class="touch-btn py-2 px-2 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">⬇️ 1. manifest.json</button>
+              <button onclick="downloadPwaIcon(192)" class="touch-btn py-2 px-2 rounded-xl bg-slate-900 border border-sky-500/40 text-sky-300 text-[11px] font-bold">⬇️ 2. icon-192.png</button>
+              <button onclick="downloadPwaIcon(512)" class="touch-btn py-2 px-2 rounded-xl bg-slate-900 border border-sky-500/40 text-sky-300 text-[11px] font-bold">⬇️ 3. icon-512.png</button>
+              <button onclick="downloadPwaSw()" class="touch-btn py-2 px-2 rounded-xl bg-slate-900 border border-indigo-500/40 text-indigo-300 text-[11px] font-bold">⬇️ 4. sw.js (Offline)</button>
+            </div>
           </div>
 
           <!-- Regolazione iPhone & Azioni Partita -->
